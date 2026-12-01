@@ -55,7 +55,7 @@ CROP = 1.6  # fixed tile window (deg); the tiles use DEG_PER_IN
 DEG_PER_IN = 0.25 / (10 * D_MAP_IN / D_CROP)
 TW = 0.74  # tile size (in) in a and f
 LIGHT, DARK = "#c8c8c8", "#3a3a3a"  # Fu et al.'s surrounds / re-optimised (as Fig. 1i)
-# macaque literature, summation field / MRF (Table 1; final_figure_c.MACAQUE): (label, ratio, low-contrast ratio)
+# macaque literature, summation field / MRF (Table 1): (label, ratio, low-contrast ratio)
 # Kagan 1.5-1.6 (midpoint drawn), Roberts 2007 added (2-3 deg ecc., ratio of medians);
 # anaesthetised: Cavanaugh 2002a (same cells), Angelucci 2002 (vs Dow 1981), Shushruth 2009 (population means)
 LIT_AWAKE = [("Kapadia 1999", 0.6, 2.2), ("Kagan 2002", 1.55, None), ("Gieselmann 2008", 0.50 / 0.49, None),

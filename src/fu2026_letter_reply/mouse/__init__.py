@@ -4,9 +4,7 @@ neuralpredictors 0.3.0 (the version Sensorium 2022 pins) still imports abstract 
 ``Iterable`` and ``Mapping`` from ``collections``; Python 3.10 removed those aliases. They are restored here,
 before any neuralpredictors import.
 
-The original analysis repository also ran a superseded family of retrained twins (``MOUSE_FAMILY=twin``). Only Fu
-et al.'s models remain; the ``family_*`` helpers are kept so the ported scripts read unchanged, and always return the
-Fu-model values.
+Only Fu et al.'s models are used; the ``family_*`` helpers always return the Fu-model values.
 """
 
 import collections

@@ -55,11 +55,11 @@ model weights or lab data are skipped).
 | What a table column or array means | `data_dictionary.csv` in the data release: unit, definition, analysis stage, place in the reply |
 | The code that draws a panel | `figures/fig1.py` (`panel_b`, `row2`, `row3`, `row4`, `panel_k` for the macaque panel j), helpers in `figures/fig1_parts.py`; Figure S1: `figures/figS1.py` |
 | The code that computes a number | `src/fu2026_letter_reply/numbers.py`; each entry names its key, e.g. `main.mrf.mei_over_mrf_median` |
-| How a result was produced from the models | the stage documents in `docs/` and the scripts in `pipeline/` (table under "Analyses" below) |
+| How a result was produced from the models | `analysis/README.md`: one folder per group of analyses, each with its own README and run script |
 
 ## The data release
 
-[`fu2026_letter_reply_release_v4.tar.gz`](https://github.com/katrinfranke/fu2026-letter-reply/releases/tag/release-v4) (169 MB, CC BY 4.0):
+[`fu2026_letter_reply_release.tar.gz`](https://github.com/katrinfranke/fu2026-letter-reply/releases/tag/letter-release) (169 MB, CC BY 4.0):
 25 CSV tables, 13 HDF5 arrays, a data dictionary, `numbers.csv`, source data of Figure 1 and Figure S1, and its own `README.md`.
 
 - **Mouse:** the 1,330 in silico neurons of Fu et al.'s nine models (MEIs, masks, optimized and re-optimized surrounds, summation
@@ -78,11 +78,11 @@ What is not public (model weights, single-trial data) is listed in `DATA.md`.
   the quick start does.
 - **The selection in Figure S1f** (the two of Fu et al.'s 120 outpaintings most similar to the facilitatory surround) is recomputed from
   the released scores of all 120; only the four outpaintings shown are released as images, so the scores themselves are taken as given.
-- **The analysis stages** (model evaluation, summation fields, re-optimisation, null models, in vivo analyses) were ported from the
-  working repository without changing their computations and verified against its stored results; they were not re-run end to end,
-  and most need a GPU and inputs that are only partly public (`DATA.md`).
+- **The analyses** (model evaluation, summation fields, re-optimisation, null models, in vivo analyses; `analysis/`) are the scripts
+  of the original run, reorganised without changing their computations and verified against its stored results; they were not
+  re-run end to end, and most need a GPU and inputs that are only partly public (`DATA.md`).
 
-"Original run" throughout means the analysis run in the working repository from which the reply's figures and numbers were made.
+"Original run" throughout means the analysis run from which the reply's figures and numbers were made.
 
 ## Layout
 
@@ -90,11 +90,12 @@ What is not public (model weights, single-trial data) is listed in `DATA.md`.
 run/quickstart.sh          the quick start above
 figures/                   Figure 1 and Figure S1 (from the data release)
 src/fu2026_letter_reply/   library: geometry, stimuli, RF / size-tuning fits, surrounds, models; numbers.py (every number of the reply)
-pipeline/                  one script per analysis step: mouse/, shared/, macaque/; extract/ = lab-only DataJoint extraction
-run/                       drivers, one per group of stages
+analysis/                  how the results were computed: one folder per group of analyses (README.md, run.sh, scripts);
+                           lab_extraction/ = lab-only database extraction
+run/figures.sh             the same three steps for an unpacked release in FU26_RELEASE (figures, numbers, regression check)
 release/                   exporters of the data release (tables, HDF5 arrays, data dictionary)
 regression/                the original run's frozen outputs (baseline_manifest.json, reference/) and the checks against them
-docs/                      numbers.md (the numbers file) and one document per group of stages
+docs/                      numbers.md (the numbers file)
 third_party/               vendored code and submodules (third_party/README.md)
 tests/                     unit tests
 ```
@@ -105,7 +106,7 @@ tests/                     unit tests
 uv sync                     # default environment (.venv): figures, numbers, mouse stages
 # the macaque stages need their own environment (a different neuralpredictors; the two conflict):
 UV_PROJECT_ENVIRONMENT=.venv-macaque uv sync --no-default-groups --group macaque --group dev
-uv sync --group extract     # lab only: DataJoint extraction (pipeline/extract/)
+uv sync --group extract     # lab only: DataJoint extraction (analysis/lab_extraction/)
 cp .env.example .env        # then set the folders below
 ```
 
@@ -120,20 +121,20 @@ An audit hook refuses any write under `FU26_DATA` and `FU26_BASELINE` (`src/fu20
 
 ## Analyses
 
-GPU for most stages. The drivers in `run/`, in this order:
+GPU for most stages. `analysis/README.md` is the map (panel or Methods section → folder → scripts). The drivers, in this order:
 
 | Driver | Stages | What |
 |---|---|---|
-| `run/mouse_models.sh` | A, B | Fu et al.'s converted models, evaluators (validation), neuron selection, records |
-| `run/mouse_sizes.sh` | C | RF centre, preferred grating, size tuning, summation fields, sizes |
-| `run/mouse_controls.sh` | G–K | blanking profile, re-optimisation beyond sRF_low, surround alone, grating control, natural surrounds |
-| `run/null.sh` | L, M | null models A / B, simulated neurons with a patchy surround |
-| `run/invivo.sh` | D, E, F, N | in vivo MRF, in vivo size tuning, model with the in vivo noise, closed-loop tests (`EXTRACT=1`: lab-only DataJoint steps) |
-| `run/macaque.sh` | O–T | macaque model (environment `.venv-macaque`) |
+| `analysis/1_models/run.sh` | A, B | Fu et al.'s converted models, evaluators (validation), neuron selection, records |
+| `analysis/2_field_sizes/run.sh` | C | RF centre, preferred grating, size tuning, summation fields, sizes |
+| `analysis/4_surround_controls/run.sh` | G–K | blanking profile, re-optimisation beyond sRF_low, surround alone, grating control, natural surrounds |
+| `analysis/5_null_models/run.sh` | L, M | null models A / B, simulated neurons with a patchy surround |
+| `analysis/3_in_vivo/run.sh` | D, E, F, N | in vivo MRF, in vivo size tuning, model with the in vivo noise, closed-loop tests (`EXTRACT=1`: lab-only DataJoint steps) |
+| `analysis/6_macaque/run.sh` | O–T | macaque model (environment `.venv-macaque`) |
 | `run/figures.sh` | | Figure 1, Figure S1 and the numbers from the data release (`FU26_RELEASE`), then `regression/check.py` |
 
-Per-stage details (content in the reply, scripts, commands, inputs, outputs, checks): `docs/stages_A-C_G-K.md`,
-`docs/stages_D-F_L-N.md`, `docs/stages_O-T.md`. Training (GPU, days) is optional: evaluators (`train_fu_seeds.py`) and null-model
+Per-stage details (content in the reply, scripts, inputs, outputs, what was verified): the `README.md` of each folder.
+Training (GPU, days) is optional: evaluators (`train_fu_seeds.py`) and null-model
 networks (`null_train.py`); by default the existing weights in `FU26_DATA/models` are loaded.
 
 ## Regression files

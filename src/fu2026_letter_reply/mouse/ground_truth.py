@@ -27,7 +27,7 @@ better-driving half of the repeated test images) of ``TARGET_MR`` (Suppl. Fig. S
 Genuine facilitation (the Letter's Model C, on top of Model B): the drive is multiplied by 1 + beta * s, with
 s = sum_j v_j max(<g_j, x> - d0, 0) / sum_j v_j over the same pool, v_j = orientation weight (von Mises, kappa 2,
 orthogonal to the neuron) x ring weight (Gaussian of width 1 sigma around a ring at 3.5 sigma from the neuron's
-centre), as in the Letter's code. beta is calibrated (scripts/mouse/null_calibrate_c.py) so the ground truth's own
+centre), as in the Letter's code. beta is calibrated (analysis/5_null_models/null_calibrate_c.py) so the ground truth's own
 facilitation beyond its summation field has a chosen size.
 
 Per neuron: centre (pixel coordinates, jittered around the image centre), orientation, phase, sigma (px), sigma x SF

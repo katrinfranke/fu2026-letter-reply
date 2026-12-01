@@ -4,7 +4,7 @@ release/collect_table.py, which reads the working results).
 
 Values are the seed sibling's (the held-out evaluator) unless a key says ``/paper`` (Fu et al.'s paper model, on which
 MEIs and surrounds were optimised) or in vivo. Sizes are diameters in degrees; modulations in % of the response to the
-masked MEI. Row keys are those of the original ``final_summary.load_mouse``; the release's column names are in
+masked MEI. Row keys are those of the original run's per-neuron table; the release's column names are in
 data_dictionary.csv.
 """
 import numpy as np

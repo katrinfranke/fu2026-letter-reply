@@ -1,5 +1,5 @@
 """Working-results collector (used by export.py only; the readers use the release): the mouse per-neuron table: one row per neuron of the main sample with every per-neuron measure the figure and the
-numbers use (from the original repository's final_summary.load_mouse).
+numbers use.
 
 Values are the seed sibling's (the held-out evaluator) unless a key says ``/paper`` (Fu et al.'s paper model, on which
 MEIs and surrounds were optimised) or in vivo. Sizes are diameters in degrees; modulations in % of the response to the
@@ -104,7 +104,7 @@ def collect_rows():
     return rows, done
 
 
-# the natural-surround summaries (pipeline/mouse/surround_modulation.py: K, best)
+# the natural-surround summaries (analysis/4_surround_controls/surround_modulation.py: K, best)
 K = "kept-total-energy"
 
 

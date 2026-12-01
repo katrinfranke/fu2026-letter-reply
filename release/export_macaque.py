@@ -258,7 +258,7 @@ def define_outpaint_images(shown):
     for u, i in zip(shown.unit, shown.outpaint_idx):
         define(TOA, f"{u}/{i}", "z", f"Outpainting {i} of Fu et al. for neuron {u} as Fig. S1f presents it: masked MEI inside the MEI mask, the outpainting "
                "outside it (facilitatory composite's 85 % energy hull, contrast matched to the composite), 93 x 93 px, float64", "T", "Fig. S1f")
-F_SCORES = "supp_f_candidates_merged_20261130.json"  # modulation of every outpainting on both models (pipeline/macaque/merge_supp_f_scores.py)
+F_SCORES = "supp_f_candidates_merged_20261130.json"  # modulation of every outpainting on both models (analysis/6_macaque/merge_supp_f_scores.py)
 
 
 def outpaint_scores():

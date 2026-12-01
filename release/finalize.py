@@ -15,8 +15,8 @@ import pandas as pd
 
 README = """# Data release: mouse and macaque sides of the reply to Coen-Cagli et al. (Neuron, 2026)
 
-Version 4 ({date}; as version 3, plus what Figure S1 needs to be rebuilt from this folder: the model MRF dot maps, the size-tuning gratings,
-the scores of Fu et al.'s 120 outpaintings of the two Fig. S1f neurons and the four outpaintings the figure shows. Mouse side at map reliability >= 0.2 (n 389)). Accompanies github.com/katrinfranke/fu2026-letter-reply (code). Licence: CC BY 4.0 (`LICENSE.md`).
+Letter release ({date}). In vivo size-tuning dataset at map reliability > 0.2 (n 389). Accompanies
+github.com/katrinfranke/fu2026-letter-reply (code). Licence: CC BY 4.0 (`LICENSE.md`).
 
 ## What is here
 
@@ -45,8 +45,8 @@ With the code repository (github.com/katrinfranke/fu2026-letter-reply): `bash ru
 pixel-identical, numbers equal; Fig. 1j and the macaque numbers included). CPU, a minute or two.
 
 Notes: sizes are diameters in degrees; modulations in % of the response to the masked MEI; images are in the model's input units
-(z-scored, grey = 0; mean / SD per scan in `tables/mouse_scans.csv`). The `source` column of `numbers.csv` names the origin of a value in the
-original results tree; the released table behind it is read by `src/fu2026_letter_reply/numbers.py`.
+(z-scored, grey = 0; mean / SD per scan in `tables/mouse_scans.csv`). The `source` column of `numbers.csv` names the released table or the
+analysis script of the code repository a value comes from; the values are computed by `src/fu2026_letter_reply/numbers.py`.
 """
 
 

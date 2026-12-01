@@ -1,8 +1,6 @@
 """How Fu et al.'s outpaintings are presented in the macaque panels (Fig. 1j, S1f).
 
-``fu_style`` is copied from the original's ``scripts/macaque/fu_outpaint_modulation.py`` (= ``scripts/mouse/diffusion_rsa.fu_style``;
-the rest of that script, the comparison of the outpaintings' modulation by set and presentation, is not used by the
-letter and not ported): the outpainting masked with the surround mask, centre and surround contrast matched to the optimised
+``fu_style``: the outpainting masked with the surround mask, centre and surround contrast matched to the optimised
 composite (the deposited ``change_sur_std`` of Fu et al.).
 """
 import numpy as np

@@ -33,12 +33,12 @@ from fu2026_letter_reply import release_nulls as RN  # noqa: E402
 from fu2026_letter_reply.paths import inputs, results  # noqa: E402
 
 CROP = (56, 44)  # tile window (deg), centred on the in vivo MRF
-# a: example neurons (in vivo MRF 14 -> 17 deg, reliability >= 0.85; the first two of reply_figure1.EXAMPLES)
+# a: example neurons (in vivo MRF 14 -> 17 deg, reliability >= 0.85)
 A_EXAMPLES = ["26726-1-13:5074", "26872-7-18:850"]
 
 
 def tiles(axes, key, rows, k, first, num):
-    """Three cropped tiles of one Fu et al. neuron (as reply_figure1.example_row, window around the in vivo MRF)."""
+    """Three cropped tiles of one Fu et al. neuron (window around the in vivo MRF)."""
     s, u = key.split(":")
     ex, z = FP.example(f"{s}:u{u}"), FP.images(f"{s}:u{u}")
     dmap, mmap = ex["dotmap_vivo"], ex["dotmap_model"]
@@ -362,7 +362,7 @@ D_MAP = 0.72  # d image tiles (in): larger than the curve rows, down to the curv
 
 def d_row(fig, ax_in, y_row, key, prof, first, last, num, y_map=None, curve_box=None, tile_boxes=None, cb_box=None):
     # curve_box (x, y, w, h), tile_boxes {name: (x, y, size)}, cb_box (x, y, w, h): free placement
-    """Panel d, one neuron (from reply_figure3.example_row), axes placed in inches (``ax_in``), tiles
+    """Panel d, one neuron, axes placed in inches (``ax_in``), tiles
     close together: size tuning (paper model; 100% dashed, MEI contrast solid; sRF_high open / sRF_low filled triangle
     in their purples; in vivo MRF and MEI as vertical lines); the MEI with the in vivo MRF outline and the MEI mask;
     the preferred grating at sRF_high and sRF_low; MEI + facilitatory surround, whole and blanked (surround gray inside
@@ -413,7 +413,7 @@ def d_row(fig, ax_in, y_row, key, prof, first, last, num, y_map=None, curve_box=
     sp = np.asarray(FP.example(key)["sup_kept_sibling"], float)
     sfull, sbey = float(sp[0]), float(sp[FP.R1])
     # no blanked tiles; first neuron = gratings at sRF_high / sRF_low, MEI, MEI + fac., MEI + supp.;
-    # neurons 2 and 3 only the two composites, next to their curves (the space to the right left open for now).
+    # neurons 2 and 3 only the two composites, next to their curves.
     # Summation fields outlined on every tile: sRF_high dotted, sRF_low solid (violet); no sizes on the MEI tile.
     tiles = [("facilitatory", "MEI & fac.", f"{full:+.0f}%", 2),  # no "surround"
              ("suppressive", "MEI & supp.", f"{sfull:+.0f}%", 3)]
@@ -647,8 +647,7 @@ M_TILE, M_CROP = 0.76, 1.6  # tile (in), window (deg); larger
 J_TAG = "_n646"  # j: simulated neuron 646, patches least ring-like; "_n729" / "" = neurons 729 / 913
 
 
-M_OUTPAINT = {"n122": [1, 11], "n089": [16, 1]}  # i: which of Fu et al.'s 120 outpaintings per neuron (0-based; pick
-# from results/figs/reply_figure/final/panel_i_outpaint_sheet.png, final_figure_i_sheet.py)
+M_OUTPAINT = {"n122": [1, 11], "n089": [16, 1]}  # i: which of Fu et al.'s 120 outpaintings per neuron (0-based)
 
 
 I_X0 = 0.003  # re-optimised block (label x, in): left of the row and lettered h (switch h and i,
@@ -657,7 +656,7 @@ GX = 3.6  # grating-control block offset (in): right of the row, lettered i
 
 
 def j_examples(axes, num):
-    """j examples: one SI >= 0.1 neuron (final_figure_j_examples.py cache), 2 x 2 in reading order:
+    """j examples: one SI >= 0.1 neuron (natural_surround_example.py cache), 2 x 2 in reading order:
     MEI & fac. re-optimised outside sRF_low, MEI + one natural surround and MEI + one outpainted surround (the most
     similar to MEI & fac., as analysed: facilitatory region outside sRF_low, contrast matched), MEI & supp.
     re-optimised; one grey scale; MEI mask gold, sRF_low violet; window over the full surround (fac. region and the
@@ -673,7 +672,7 @@ def j_examples(axes, num):
     cy, cx = np.clip(cy, h - 0.5, mask.shape[0] - 0.5 - h), np.clip(cx, h - 0.5, mask.shape[1] - 0.5 - h)
     v = max(np.abs(z["fac"]).max(), np.abs(z["sup"]).max())
     # two natural surrounds of strongly driving centres: the neuron's 2 most facilitating of its top 20, i.e. its best
-    # 10% (final_figure_j_examples.py --pick mod --n-show 2), modulation inside
+    # 10% (natural_surround_example.py --pick mod --n-show 2), modulation inside
     nm = [q["mod"] for q in info["natural_all"]]
     conds = ((z["fac"], "MEI & fac.", f"{info['fac_reopt']:+.0f}%"), (z["natural"][0], "MEI & natural", f"{nm[0]:+.0f}%"),
              (z["natural"][1], "MEI & natural", f"{nm[1]:+.0f}%"), (z["sup"], "MEI & supp.", f"{info['sup_reopt']:+.0f}%"))
@@ -710,7 +709,6 @@ def panel_k(fig, axd, x0, ym, num, tk=0.82, letter="k", letter_x=None):
     Fu et al.'s surround optimization around the same center). Percentages: the model neuron's response change. MEI mask
     gold, sRF_low solid / sRF_high dashed light violet; window on the RF at d's scale bar length (0.25 deg = d's
     10 deg), 0.25-deg bar. Was 2 x 2 neurons, MEI & fac. only."""
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "macaque"))
     from fu2026_letter_reply.macaque import GEOMETRY as MG
     from fu2026_letter_reply import release_macaque as RM  # the release only (tables/macaque_*.csv, arrays/macaque_*.h5)
     N = RM.neurons().set_index("unit")
@@ -1016,7 +1014,7 @@ def fs_columns(fig, axd, prof, rec_keys, xs, w, top, t, curve_bottom, num, sim_f
                 a.set_title(rec_title, fontsize=FS_S, color=INK, pad=2)
             else:
               fig.text(xc / fig.get_figwidth(), (top + 0.04) / fig.get_figheight(),
-                     ("Recorded neuron,\nno size-tuning peak" if n_rec == 1 else "Recorded neurons,\nno size-tuning peak"), fontsize=FS_S, color=INK, ha="center",
+                     ("In silico neuron,\nno size-tuning peak" if n_rec == 1 else "In silico neurons,\nno size-tuning peak"), fontsize=FS_S, color=INK, ha="center",
                      va="bottom", linespacing=1.1)
         a.text(0.05, 0.03, f"{c['pct']:+.0f}%", transform=a.transAxes, color="white", fontsize=FS_S, fontweight="bold",
                va="bottom", ha="left", zorder=7)
@@ -1077,7 +1075,7 @@ def to_8bit(axes, scan):
     un = InputUnits.from_normalisation(*FP.image_statistics(scan))
     to8 = lambda x: (x - un.pixel_min) / (un.pixel_max - un.pixel_min) * 255  # noqa: E731
     bg = to8(un.gray)
-    span = 120  # reply_figure.SPAN, d's window
+    span = 120  # d's window
     for a in axes:
         for im in a.images:
             im.set_data(to8(np.asarray(im.get_array(), float)))
@@ -1242,7 +1240,6 @@ def f_example_disc(ax, r, inner, title):
 
 def row2(fig, axd, y0, dn):
     """d-g. y0 = the reference line the old compose used (d / f / g labels at y0 - 0.24)."""
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))
     prof, rb, _ = FP.load_profiles()
     assert abs(rb[FP.R1] - 1) < 1e-9
     W_, H_ = fig.get_figwidth(), fig.get_figheight()
@@ -1307,7 +1304,6 @@ def row3(fig, axd, y_top, num):
     """h-i. h: grating control, two example neurons (MEI & fac. / iso / ortho) and violins of
     the neurons with a size-tuning peak; i: natural surrounds, the example tiles (fac. / natural / supp. with population
     r) and the population-r scatter. y_top = top of the row below its heading."""
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))
     prof, _, _ = FP.load_profiles()
     W, H = fig.get_figwidth(), fig.get_figheight()
     # h
@@ -1451,7 +1447,6 @@ def row4(fig, axd, y_top, num):
     order: the simulated Model C'' neuron (center and facilitatory-surround maps, MEI & fac. tile, size tuning), one
     recorded neuron (tile, size tuning), the median schematic of the recorded neurons. The surround-modulation violins
     (seven kinds of surround) are no longer drawn; their numbers stay in num["surround_modulation"] for the text."""
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))
     prof, _, _ = FP.load_profiles()
     W, H = fig.get_figwidth(), fig.get_figheight()
     # numbers only: modulation by each kind of surround (neurons with a peak)
@@ -1474,7 +1469,7 @@ def row4(fig, axd, y_top, num):
     xs = (2.72, 6.55)  # recorded at xs[0], simulated (maps at xm) at xs[1]; schematic + violins between
     n_ax = len(fig.axes)
     fs_columns(fig, axd, prof, ["26865-5-17:u6572"], xs, w, top, t, y_top - 2.42, kn, sim_first=False, sim_maps=maps,
-               sim_title="Simulated neuron", rec_title="Recorded neuron")
+               sim_title="Simulated neuron", rec_title="In silico neuron")
     xt_rec = xs[0] + (w - t) / 2
     rec_tile = next(a for a in fig.axes[n_ax:] if abs(a.get_position().x0 * W - xt_rec) < 0.02
                     and a.get_position().height * H < t + 0.05)
@@ -1497,7 +1492,7 @@ def row4(fig, axd, y_top, num):
               bbox_to_anchor=(0.22, 0.4), handlelength=1.4, handletextpad=0.4, columnspacing=1.0, borderaxespad=0)
     size_schematic(sch_lo, kn, "lo")
     k_reopt_violins(axd(xsch + 0.42, y_top - 2.36, sw - 0.5, (y_sch - 0.42) - (y_top - 2.36)), kn)
-    sch_lo.set_title("Recorded neurons\nwithout size-tuning peak", fontsize=FS_S, color=INK, pad=9, linespacing=1.1)
+    sch_lo.set_title("In silico neurons\nwithout size-tuning peak", fontsize=FS_S, color=INK, pad=9, linespacing=1.1)
     arr = dict(arrowstyle="-|>,head_length=0.35,head_width=0.18", color=INK2, lw=0.8, shrinkA=2, shrinkB=2,
                mutation_scale=10, zorder=10)
     fig.add_artist(ConnectionPatch((0.12, 0.9), (1.0, 0.5), "axes fraction", "axes fraction", axesA=sch_lo,

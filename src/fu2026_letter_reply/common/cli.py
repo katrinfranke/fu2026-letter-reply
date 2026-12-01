@@ -1,4 +1,4 @@
-"""Command-line plumbing shared by pipeline/shared/: --species / --dataset -> Dataset and twin.
+"""Command-line plumbing shared by the analysis scripts: --species / --dataset -> Dataset and twin.
 
 Mouse datasets are Fu et al.'s models: ``<scan>_fu[_suffix]``; a suffix ``_seedsib`` (seed sibling) or ``_sib``
 (configuration sibling) selects the held-out evaluator. Macaque: the shipped V1 twin of Fu et al. (Fig. 4), or its seed sibling for datasets ending in _seedsib.

@@ -12,8 +12,8 @@
 main() {
   set -euo pipefail
   cd "$(dirname "$0")/.."
-  NAME=fu2026_letter_reply_release_v4
-  URL=https://github.com/katrinfranke/fu2026-letter-reply/releases/download/release-v4/$NAME.tar.gz
+  NAME=fu2026_letter_reply_release
+  URL=https://github.com/katrinfranke/fu2026-letter-reply/releases/download/letter-release/$NAME.tar.gz
   SRC=${1:-}
   if [ -z "$SRC" ]; then
     mkdir -p work

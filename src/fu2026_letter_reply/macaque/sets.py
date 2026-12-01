@@ -2,8 +2,7 @@
 
 Set and tag come from the environment (``MACAQUE_DS`` / ``MACAQUE_TAG``, SF-floor rerun:
 ``MACAQUE_DS=fu2026_v1_floor_mrf_gsf MACAQUE_TAG=_floor``); the defaults are the slope-rule set of the first reply.
-Moved here from the draft-figure script ``reply_figure3_macaque.py`` (``load``, ``ds_path``, ``to_img``, ``PX0``), which the
-pipeline scripts imported. Everything is read through ``paths.inputs`` (FU26_ROOT, else the baseline tree).
+Everything is read through ``paths.inputs`` (FU26_ROOT, else the baseline tree).
 """
 import json
 import os

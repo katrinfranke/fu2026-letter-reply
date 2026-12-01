@@ -34,7 +34,7 @@ mouse = [
     "neuralpredictors==0.3.0",  # the version the Sensorium 2022 starter kit pins
     "scikit-learn",             # imported by Fu et al.'s analysis/base.py
 ]
-# lab-only extraction of in vivo data and Fu et al.'s stored tables from DataJoint (pipeline/extract/)
+# lab-only extraction of in vivo data and Fu et al.'s stored tables from DataJoint (analysis/lab_extraction/)
 extract = [
     "datajoint==2.1.1",
 ]

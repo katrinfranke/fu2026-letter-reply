@@ -18,7 +18,7 @@ this: they are rebuilt from the data release (last section).
 | Closed-loop responses: crops and whole-surround loops | *results* `mouse/s5_invivo/`, `mouse/s5_invivo_whole/` (extracts) | small | N | no |
 | Closed-loop MEIs / surrounds shown in vivo (for the model sizes) | in the `<scan>_fu_n200_s5` / `<day1>_fu_cl_n500_s5` records | small | N | no |
 
-The extracts (*results* rows above) come from the lab's DataJoint database (`pipeline/extract/`, lab only). Their per-neuron summaries
+The extracts (*results* rows above) come from the lab's DataJoint database (`analysis/lab_extraction/`, lab only). Their per-neuron summaries
 are in the data release; single-trial responses are not public.
 
 ## Macaque
@@ -33,7 +33,7 @@ are in the data release; single-trial responses are not public.
 
 ## Data release
 
-`fu2026_letter_reply_release_v4.tar.gz` (169 MB; GitHub release `release-v4` of this repository; CC BY 4.0), made by `release/export.py`,
+`fu2026_letter_reply_release.tar.gz` (169 MB; GitHub release `letter-release` of this repository; CC BY 4.0), made by `release/export.py`,
 `release/export_macaque.py` and `release/finalize.py`: 25 CSV tables, 13 HDF5 arrays, `data_dictionary.csv` (every column and dataset:
 unit, definition, stage, place in the reply), `numbers.csv` (every number of the reply with its source), source data of Figure 1 and
 Figure S1, `MANIFEST.tsv`.

@@ -1,6 +1,5 @@
-"""Data loading and panel helpers of Figure 1, collected from the original repository's draft-figure modules (named
-per section); only the functions the submitted figure uses. Everything is read through ``paths.inputs`` (the new
-results root, falling back to the original run's results)."""
+"""Data loading and panel helpers of Figure 1 (named per section). Everything is read from the data release
+(``fu2026_letter_reply.release``, ``release_examples``)."""
 import json
 import os
 import sys
@@ -12,7 +11,7 @@ from scipy import ndimage
 from scipy.stats import gaussian_kde, wilcoxon
 
 REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO / "pipeline" / "mouse"))
+sys.path.insert(0, str(REPO / "analysis" / "3_in_vivo"))
 import dotmap_fits as F  # noqa: E402  (stage D)
 import matisse_size_analysis as MA  # noqa: E402  (stage E)
 
@@ -31,7 +30,7 @@ from fu2026_letter_reply.table import load_mouse  # noqa: E402
 from style import FS_L, FS_S, INK, INK2, MEIC, MEI_TXT, MODEL, RULE, SRF, SRF_LIGHT, VIOL_PCT, VIVO, vplot  # noqa: E402
 
 
-# ---- per-neuron sizes and dot maps (original: reply_mrf_panels, reply_figure1) ----
+# ---- per-neuron sizes and dot maps ----
 DPP = G.deg_per_px
 IMG_EXT = [-G.width / 2 * DPP, G.width / 2 * DPP, G.height / 2 * DPP, -G.height / 2 * DPP]  # y down, as the dot maps
 X_DEG = (np.arange(G.width) + 0.5 - G.width / 2) * DPP
@@ -76,7 +75,7 @@ def upsampled(m, xs, ys):
     return up.T, ext
 
 
-# ---- blanking profiles (original: reply_figure.load_profiles with FIELD_RULE = 'slope') ----
+# ---- blanking profiles ----
 R1 = 8  # index of R = 1 (sRF_low) on the profiles' r_beyond grid (asserted where used)
 
 
@@ -95,7 +94,7 @@ def load_profiles():
     return out, rb, [s for s in FU_SCANS if s in set(df.scan)]
 
 
-# ---- re-optimisation beyond sRF_low (original: final_figure_f) ----
+# ---- re-optimisation beyond sRF_low ----
 SI_HI = PEAK_SI  # neurons with a size-tuning peak
 
 
@@ -114,7 +113,7 @@ def ci_median(v, rng, n=2000):
     return float(np.median(v)), [float(x) for x in np.percentile(bs, [2.5, 97.5])]
 
 
-# ---- natural surrounds, population RSA (original: final_figure_g, reopt_rsa_fig3e) ----
+# ---- natural surrounds, population RSA ----
 RSA_COND = "kept/total/energy"
 STEM = "reopt_outside_own"  # 1x sRF_low
 
@@ -173,7 +172,7 @@ def panel_natural_rsa(ax, num, si_min=None, ms_nat=1.5):
     num["p_text"] = dict(natural=pt(num["natural"]["p"]))
 
 
-# ---- grating control (original: final_figure_h_mei, reply_figure3) ----
+# ---- grating control ----
 BAR_COLS = ("#c8c8c8", "#7a7a7a", "white")
 ISO_PHASE = "centre"  # iso grating at the phase of the optimal centre grating
 
@@ -326,7 +325,7 @@ def grating_stimuli(key, prof=None):
                 crop=(cx - half, cx + half, cy + half, cy - half))
 
 
-# ---- sizes from three sources (original: final_figure_c, literature_sizes_panel) ----
+# ---- sizes from three sources ----
 AWAKE, ANAES = INK, "#8a8a8a"  # awake black (no extra colour), anaesthetised grey
 LIT = [
     # RF maps: converted to the d25 equivalent of a Gaussian (d25 = 3.33 sigma, option b). Values,
@@ -365,7 +364,7 @@ def model_matisse_peaks(allr):
     """Model sRF_high matched to the in vivo measurement (replaces the grating slope-rule sRF_high
     in c): the paper model's response to the optimal Matisse2 noise pattern (matisse_model_optimal.py --scans: stored
     in vivo noise, best direction and position in the grating-field window, in vivo contrast) in hard disks, read out
-    as in vivo: the peak disk among 10-70 deg in 10-deg steps. Neurons = e's set (reply_mrf_panels.load) with a result."""
+    as in vivo: the peak disk among 10-70 deg in 10-deg steps. Neurons = e's set with a result."""
     mm = RI.model_matisse()  # data release: arrays/model_matisse.h5, axis 0 = neuron_index of mouse_neurons.csv (allr's order)
     D = mm["diameters_deg"]
     g = np.isin(D, np.arange(10, 71, 10.0))
@@ -422,7 +421,7 @@ def panel_sizes_sources(ax, num):
             mk = "o" if g == "awake" else "^"
             x = xl + (-0.1 if g == "awake" else 0.12) + rng.uniform(-0.06, 0.06)
             ax.plot(x, hi, mk, color=col_, ms=3.0, mew=0.7, zorder=4)
-            # low-contrast values not drawn for now; kept in the json
+            # low-contrast values are not drawn; kept in the json
             lit.append(dict(label=lab, state=g, high=hi, low=lo))
         num[f"{kind}_literature"] = lit
         heads.append((xl, "Lit.", INK2))
@@ -447,7 +446,7 @@ def panel_sizes_sources(ax, num):
               handletextpad=0.1, borderaxespad=0.1, labelspacing=0.2)
 
 
-# ---- macaque records for Fig. 1j: read through macaque.sets (set and tag from MACAQUE_DS / MACAQUE_TAG; original: reply_figure3_macaque) ----
+# ---- macaque records for Fig. 1j: read through macaque.sets (set and tag from MACAQUE_DS / MACAQUE_TAG) ----
 # Fig. 1j on the SF-floor set (set_floor_grating: gratings floored, neurons whose floored grating drives
 # < 50% excluded). Must be set before macaque.sets is imported.
 os.environ.setdefault("MACAQUE_DS", "fu2026_v1_floor_mrf_gsf")
@@ -459,7 +458,7 @@ MACAQUE_DPP, MACAQUE_PX0 = MS.DPP, MS.PX0
 macaque_to_img = MS.to_img
 
 
-# ---- simulated neuron (original: null_gt_panel.units) ----
+# ---- simulated neuron ----
 def gt_units():
     return InputUnits.from_normalisation(*image_statistics("26865-5-17"))
 

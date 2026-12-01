@@ -35,11 +35,11 @@ Macaque entries: `methods.macaque.*` (the paragraph), `main.macaque.gabor_r_lo/h
 - **printed**: `value` formatted like `letter`; **match** = `printed == letter`, `None` when nothing is computed.
   Bounds ("less than 5 × 10⁻⁵", "within 1 percentage point") print the letter's bound when the value respects it.
 - **kind**: `result` (computed here), `parameter` (a method setting; `value` read from the code that sets it where
-  that code is in this repository, else `None` and `source` names the original script), `literature` (not computed).
+  that code can be read, else `None` and `source` names the script), `literature` (not computed).
 - **source**: file(s) and function; **sentence**: a verbatim fragment of the letter around the number (whitespace
   collapsed) — the text check looks for it.
 
-The statistics follow the summaries of the working repository (`final_summary.py` and the scripts it collects); values only the
+The statistics follow the summaries of the original run; values only the
 figure computes (bootstrap CIs, natural-surround RSA and modulation medians, Welch tests of Fig. 1b, model sRF_high with the in vivo
 noise, the Fig. 1d/f/k example neurons) come from `figure1.json`. In vivo closed-loop and size-tuning statistics are recomputed from
 the per-neuron tables of the release (`closed_loop.csv`, `invivo_size_tuning.csv`), not read from summary files.

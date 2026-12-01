@@ -22,12 +22,12 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from columns import COLUMNS, check_defined, define, write_h5  # noqa: E402
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline" / "mouse"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis" / "3_in_vivo"))
 import matisse_size_analysis as MA  # noqa: E402
 from fu2026_letter_reply.config import FU_SCANS, eval_set, main_set  # noqa: E402
 from fu2026_letter_reply.paths import inputs, inputs_glob  # noqa: E402
 
-MIN_CURVE_REL = 0.7  # final_summary.invivo_section selection (curve_rel >= 0.7)
+MIN_CURVE_REL = 0.7  # selection of the in vivo size-tuning neurons (curve_rel >= 0.7)
 
 # ---- definitions ------------------------------------------------------------------------------------------------------
 T = "invivo_size_tuning"

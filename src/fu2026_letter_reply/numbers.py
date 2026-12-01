@@ -13,16 +13,14 @@ Writes FU26_ROOT/results/numbers.json, one entry per printed number:
 
 ``letter`` is the number exactly as printed in the LaTeX source (``$-$`` for a minus sign, ``{,}``-free thousands
 commas, ``a $\\times$ 10\\textsuperscript{b}``); ``printed`` is the computed ``value`` formatted the same way; ``match``
-is ``printed == letter`` (``None`` where no value is computed: literature, and parameters whose code is not in this
-repository yet). ``kind``: ``result`` (computed here), ``parameter`` (a method setting, read from the code that sets
+is ``printed == letter`` (``None`` where no value is computed: literature, and parameters named by their script only). ``kind``: ``result`` (computed here), ``parameter`` (a method setting, read from the code that sets
 it where that code is in this repository), ``literature`` (published values, not computed). Keys:
 ``<section>.<topic>.<quantity>`` with section ``main``, ``legend``, ``methods`` or ``table1`` (docs/numbers.md).
 
-Statistics follow the summaries of the working repository: final_summary.py and its
-hand-added blocks (surround_alone_vs_centre.py, s5_invivo_mei_larger.py), invivo_whole_mei_larger.py,
-model_performance.py, replication_summary.py, null_reopt_slope.py, figures/fig1.py (figure1.json, for the values only
-the figure computes: bootstrap CIs, natural-surround statistics, the Welch tests of Fig. 1b, the simulated example
-neuron). Inputs: the data release (FU26_RELEASE) and figure1.json; build figure1.json first (``figures/fig1.py``).
+Statistics follow the summaries of the original run (the analysis run from which the reply's numbers were made) and
+the analysis scripts surround_alone_vs_centre.py, s5_invivo_mei_larger.py, invivo_whole_mei_larger.py,
+model_performance.py, null_reopt_slope.py; figures/fig1.py (figure1.json) gives the values only the figure computes:
+bootstrap CIs, natural-surround statistics, the Welch tests of Fig. 1b, the simulated example neuron. Inputs: the data release (FU26_RELEASE) and figure1.json; build figure1.json first (``figures/fig1.py``).
 run/quickstart.sh does both. docs/numbers.md describes the entries.
 """
 import argparse
@@ -192,8 +190,7 @@ def sample(rows, F):
     # Methods, "Neural predictive models": scans, draw, exclusions
     R("methods.models.n_scans", len(FU_SCANS), fint, "9", "config.FU_SCANS", "models of the 9 natural-image scans (8 mice)")
     R("methods.models.n_mice", mice(FU_SCANS), fint, "8", "config.FU_SCANS (animal ids)", "models of the 9 natural-image scans (8 mice)")
-    P("methods.models.top_pct", 75, fint, "75", "pipeline/mouse/si_criterion_sample.py (not yet ported; original "
-      "scripts/mouse/si_criterion_sample.py: top 75% by the mean rank)", "kept the top 75\\% by the mean of the two ranks")
+    P("methods.models.top_pct", 75, fint, "75", "analysis/1_models/si_criterion_sample.py (top 75% by the mean rank)", "kept the top 75\\% by the mean of the two ranks")
     P("methods.models.n_per_scan", N_PER_SCAN, fint, "150", "config.N_PER_SCAN", "and drew 150 neurons at random (1,350 in total)")
     chk = release_table("mouse_scan_checks")  # one row per scan (draw, exclusions, validation, conversion; release/export_misc.py)
     n_rec = int(chk.n_drawn.sum())
@@ -230,7 +227,7 @@ def performance(rows):
     R("methods.stats.test_corr_n", len(tc), fint, "1,330", src, "(0.61 $\\pm$ 0.12, n = 1,330)")
     R("methods.models.perf_n", len(tc), fint, "1,330", src, "For the 1,330 {\\em in silico} neurons, the correlation")
     P("methods.models.n_test_images", 100, fint, "100", "Fu et al.'s data (test tier, 100 repeated images); "
-      "pipeline/mouse/si_criterion_sample.py (not yet ported)", "to the 100 held-out test images")
+      "analysis/1_models/si_criterion_sample.py", "to the 100 held-out test images")
     R("methods.models.test_corr_q25", np.percentile(tc, 25), fx(2), "0.53", src, "IQR 0.53--0.68")
     R("methods.models.test_corr_q75", np.percentile(tc, 75), fx(2), "0.68", src, "IQR 0.53--0.68")
     R("methods.models.test_corr_peak", np.median(tc[si >= PEAK_SI]), fx(2), "0.61", src,
@@ -258,9 +255,9 @@ def performance(rows):
     P("methods.evaluators.lr_2", FU_TRAIN["schedule"][1], "{:g}", "0.001", "mouse.fu_train.FU_TRAIN['schedule']",
       "learning rate of 0.005, then 0.001")
     P("methods.evaluators.batch_size", FU_TRAIN["batch_size"], fint, "60", "mouse.fu_train.FU_TRAIN['batch_size']", "batch size 60")
-    P("methods.evaluators.gate_val", None, None, "0.01", "pipeline/mouse/train_evaluators (not yet ported; validation.json pass.val_ok)",
+    P("methods.evaluators.gate_val", None, None, "0.01", "analysis/1_models/validate_fu_seeds.py (validation.json pass.val_ok)",
       "within 0.01 of that of Fu et al.'s")
-    P("methods.evaluators.gate_agreement", None, None, "0.02", "pipeline/mouse/train_evaluators (not yet ported; validation.json pass.agreement_ok)",
+    P("methods.evaluators.gate_agreement", None, None, "0.02", "analysis/1_models/validate_fu_seeds.py (validation.json pass.agreement_ok)",
       "leave-one-out agreement minus 0.02")
     # conversion check: per-scan median relative error of the recomputed MEI activations
     rel = dict(zip(chk.index, chk.conversion_median_rel_err))
@@ -293,7 +290,7 @@ def mrf(rows, F):
     vx, vy = np.array([r["mrf_vivo_xy"] for r in mr]).T
     mx, my = np.array([r["mrf_model_xy"] for r in mr]).T
     off = float(np.median(np.hypot(vx - mx, vy - my)))
-    R("main.mrf.offset_median", off, fx(1), "3.2", src + " (final_summary mrf.offset_median)", "(median offset, 3.2\\textdegree)")
+    R("main.mrf.offset_median", off, fx(1), "3.2", src + " (median offset)", "(median offset, 3.2\\textdegree)")
     R("methods.mrf.offset_median", off, fx(1), "3.2", src, "with a median offset of 3.2\\textdegree{}")
     R("methods.mrf.r_x", np.corrcoef(vx, mx)[0, 1], fx(2), "0.84", src, "correlated with r = 0.84 (azimuth) and 0.86 (elevation)")
     R("methods.mrf.r_y", np.corrcoef(vy, my)[0, 1], fx(2), "0.86", src, "correlated with r = 0.84 (azimuth) and 0.86 (elevation)")
@@ -302,7 +299,7 @@ def mrf(rows, F):
     R("methods.mrf.r_map", np.median(rmap), fx(2), "0.70", "tables/mouse_neurons.csv dotmap_r_map, median over the 531; computed here",
       "the two maps correlated with a median r of 0.70")
     meta = dict(zip(release_table("mouse_dotmap_meta").parameter, release_table("mouse_dotmap_meta").value))
-    msrc = "tables/mouse_dotmap_meta.csv (pipeline/mouse/dotmap_fits.py, not yet ported)"
+    msrc = "tables/mouse_dotmap_meta.csv (analysis/3_in_vivo/dotmap_fits.py)"
     P("methods.mrf.dot_size", meta["dot_diameter_deg"], fx(0), "7", msrc, "black and white dots (7\\textdegree{}; 250 ms)")
     ngrid = int(round(2 * meta["grid_half_extent_deg"] / meta["step_deg"])) + 1
     P("methods.mrf.grid_n", ngrid, fint, "9", msrc, "at 9 $\\times$ 9 positions spaced by 6.2\\textdegree{}")
@@ -315,7 +312,7 @@ def mrf(rows, F):
                             ("upsampled", "59", "upsampled to 59 $\\times$ 59 points (cubic)"),
                             ("threshold_pct", "25", "the region above 25\\% of the map's peak"),
                             ("split_half_splits", "20", "split-half reliability above 0.5 (20 random splits")):
-        P(f"methods.mrf.{k}", None, None, letter, "pipeline/mouse/invivo_dot_responses.py, dotmap_fits.py (not yet ported)", sent)
+        P(f"methods.mrf.{k}", None, None, letter, "analysis/lab_extraction/invivo_dot_responses.py, analysis/3_in_vivo/dotmap_fits.py", sent)
     P("methods.mrf.reliability_min", 0.5, "{:g}", "0.5", "table.load_mouse (f['reliability'] > 0.5)", "split-half reliability above 0.5")
     R("methods.mrf.n", len(mr), fint, "531", src, "lay inside the grid (n = 531, 8 mice)")
     R("methods.mrf.n_mice", mice({r["scan"] for r in mr}), fint, "8", src, "lay inside the grid (n = 531, 8 mice)")
@@ -364,10 +361,10 @@ def mrf(rows, F):
 
 
 def matisse(F):
-    """In vivo sRF_high (final_summary.invivo_section, fast scans; the release's tables/invivo_size_tuning.csv)."""
+    """In vivo sRF_high (fast scans; the release's tables/invivo_size_tuning.csv)."""
     mt = RI.invivo_summary()
     c = mt["criteria"]
-    src = "tables/invivo_size_tuning.csv (selection of final_summary.invivo_section)"
+    src = "tables/invivo_size_tuning.csv (selection: curve reliability >= 0.7)"
 
     def sel(r, off):
         m, s_ = r["mrf"], r["size"]
@@ -403,7 +400,7 @@ def matisse(F):
     R("methods.srf_vivo.ratio_5deg", np.median(m5["ratio"]), fx(2), "0.62", src, "of 0.62)")
     P("methods.srf_vivo.resp_rel_min", c["min_resp_rel"], "{:g}", "0.9", src + " criteria.min_resp_rel",
       "split-half reliability of the response matrix $\\geq$ 0.9")
-    P("methods.srf_vivo.curve_rel_min", 0.7, "{:g}", "0.7", "final_summary.invivo_section selection (curve_rel >= 0.7)",
+    P("methods.srf_vivo.curve_rel_min", 0.7, "{:g}", "0.7", "selection of the in vivo size-tuning neurons (curve_rel >= 0.7)",
       "correlation of the two cross-validated curves $\\geq$ 0.7")
     P("methods.srf_vivo.map_rel_min", c["min_map_rel"], "{:g}", "0.5", src + " criteria.min_map_rel", "with a map reliability $\\geq$ 0.5")
     st, arr = RI.invivo_sizes_table(), RI.invivo_arrays()
@@ -423,7 +420,7 @@ def matisse(F):
     for k, letter, sent in (("n_directions", "8", "10\\textdegree{} steps; 8 directions; 100 trials per size and direction"),
                             ("n_trials", "100", "8 directions; 100 trials per size and direction"),
                             ("contrast", "100", "100\\% Michelson contrast)")):
-        P(f"methods.srf_vivo.{k}", None, None, letter, "Jiakun Fu's Matisse2 protocol; pipeline/extract/matisse_size_extract.py (not yet ported)", sent)
+        P(f"methods.srf_vivo.{k}", None, None, letter, "Jiakun Fu's Matisse2 protocol; analysis/lab_extraction/matisse_size_extract.py", sent)
     # model sRF_high with the in vivo noise (figure c)
     sm = F["c"]["srf_model"]
     R("main.mrf.srf_high_model", sm["median"], fx(0), "20", SRC_FIG + " c.srf_model (results/mouse/matisse_model)",
@@ -436,8 +433,7 @@ def matisse(F):
                             ("model_shifts", "289", "position (289 shifts within $\\pm$8 pixels)"),
                             ("model_shift_px", "8", "(289 shifts within $\\pm$8 pixels)"),
                             ("model_centre_pct", "95", "reached 95\\% of its maximum)")):
-        P(f"methods.srf_vivo.{k}", None, None, letter, "pipeline/mouse/matisse_model_optimal.py (not yet ported; original "
-          "SHIFT = 8 -> 17 x 17 = 289 shifts)", sent)
+        P(f"methods.srf_vivo.{k}", None, None, letter, "analysis/3_in_vivo/matisse_model_optimal.py (SHIFT = 8 -> 17 x 17 = 289 shifts)", sent)
 
 
 def sizes(rows, mr, F):
@@ -493,7 +489,7 @@ def sizes(rows, mr, F):
     rec_key = F["row4"]["k_no_peak"]["fs_columns"][0]["title"]
     s_, u_ = rec_key.split(":")
     si_rec = next(r["si"] for r in rows if r["scan"] == s_ and r["u"] == u_)
-    R("legend.k.si_recorded", si_rec, fx(2), "0.00", SRC_TABLE + f" ({rec_key})", "(Recorded neuron; SI 0.00)")
+    R("legend.k.si_recorded", si_rec, fx(2), "0.00", SRC_TABLE + f" ({rec_key})", "(In silico neuron; SI 0.00)")
 
 
 # ==== surrounds re-optimised beyond sRF_low (Fig. 1g) ================================================================
@@ -548,7 +544,7 @@ def reopt(rows, F):
     except Exception:  # torch / submodule missing
         SURROUND_PARAMS = {}
     P("methods.reopt.surround_sd", SURROUND_PARAMS.get("surround_std"), "{:g}", "0.1", "mouse.mei.SURROUND_PARAMS surround_std "
-      "(the budget of the re-optimisation, pipeline/mouse/reopt_outside_srf.py, not yet ported)", "(SD 0.1 weighted by one minus the MEI mask over the whole")
+      "(the budget of the re-optimisation, analysis/4_surround_controls/reopt_outside_srf.py)", "(SD 0.1 weighted by one minus the MEI mask over the whole")
     P("methods.stats.n_boot", 2000, fint, "2,000", "figures/fig1_parts.ci_median (n=2000, rng seed 0)",
       "intervals of the median (2,000 resamples over neurons)")
     P("methods.stats.ci_pct", 95, fint, "95", "figures/fig1_parts.ci_median (2.5th-97.5th percentiles)",
@@ -641,11 +637,11 @@ def nulls(F, rows):
         sent = ("placed the summation field at a radius of 3.2$\\sigma$ (Model A; IQR 3.16--3.28$\\sigma$)" if lab == "A" else
                 "and 2.9$\\sigma$ (Model B; 2.89--3.02$\\sigma$)")
         R(f"methods.srf_models.null_field_{lab}", np.median(v), fx(1), letters[0], csrc, sent,
-          note="typed into final_summary.py (3.2 sigma); the files give 3.27 sigma for Model A" if lab == "A" else None)
+          note="the reply prints 3.2 sigma; the files give 3.27 sigma for Model A" if lab == "A" else None)
         R(f"methods.srf_models.null_field_{lab}_q25", np.percentile(v, 25), fx(2), letters[1], csrc, sent)
         R(f"methods.srf_models.null_field_{lab}_q75", np.percentile(v, 75), fx(2), letters[2], csrc, sent)
         R(f"methods.srf_models.null_n_{lab}", len(v), fint, "150", csrc, "On 150 simulated neurons of each model")
-    bsrc = "tables/null_models.csv fac_kept_truth_pct (distance profile, truth, beyond at R = 1; final_summary section 3)"
+    bsrc = "tables/null_models.csv fac_kept_truth_pct (distance profile, truth, beyond at R = 1)"
     sent = "beyond which neither model kept facilitation (medians +0.0\\% and $-$0.6\\%)"
     for t, lab, letter in (("gauss", "A", "+0.0"), ("gauss_norm", "B", "$-$0.6")):
         v = RN.models(t).fac_kept_truth_pct.to_numpy(float)
@@ -668,7 +664,7 @@ def nulls(F, rows):
     R("methods.srf_models.three_sigma_drive", 1 - math.exp(-4.5), fpct(0), "99",
       "analytic: a disk of radius 3 sigma on a linear Gaussian filter, 1 - exp(-9/2); computed here",
       "(a disk of this radius gives 99\\% of the maximal response)",
-      note="the fitted Model A curves give 99.18% (null_sigma_threshold.py, not ported)")
+      note="the fitted Model A curves give 99.18% (from a script that is not part of this repository)")
     # null-model construction parameters (mouse.ground_truth)
     from fu2026_letter_reply.mouse import ground_truth as GT
     from fu2026_letter_reply.mouse import GEOMETRY as G
@@ -685,7 +681,7 @@ def nulls(F, rows):
     P("methods.null.jitter_x", GT.JITTER_PX[0] * G.deg_per_px, fx(1), "7.8", gsrc + ".JITTER_PX", sent)
     P("methods.null.jitter_y", GT.JITTER_PX[1] * G.deg_per_px, fx(1), "5.8", gsrc + ".JITTER_PX", sent)
     P("methods.null.drive_sd", GT.DRIVE_SD, fx(0), "1", gsrc + ".DRIVE_SD", "scaled to an SD of 1 over the training images")
-    P("methods.null.aperture", 48, fint, "48", gsrc + " (docstring: 48-deg aperture; calibration pipeline/mouse/null_calibrate_b.py not yet ported)",
+    P("methods.null.aperture", 48, fint, "48", gsrc + " (docstring: 48-deg aperture; calibration analysis/5_null_models/null_calibrate_b.py)",
       "full-field and 48\\textdegree{} aperture versions")
     P("methods.null.target_ratio", GT.TARGET_MR, "{:g}", "0.84", gsrc + ".TARGET_MR", "matched that of Fu et al.'s neurons (0.84)")
     gt = RN.ground_truth()
@@ -696,12 +692,12 @@ def nulls(F, rows):
     R("methods.null.n_simulated", gt["targets"].size, fint, "1,200", "arrays/null_ground_truth.h5 targets",
       "drew 150 of 1,200 simulated neurons at random from the top 25\\%")
     R("methods.null.n_drawn", n_["gauss"], fint, "150", src, "drew 150 of 1,200 simulated neurons")
-    P("methods.null.top_pct", 25, fint, "25", "pipeline/mouse/null_pipeline.py selection (not yet ported)", "at random from the top 25\\% by model performance")
+    P("methods.null.top_pct", 25, fint, "25", "analysis/5_null_models/null_pipeline.py selection", "at random from the top 25\\% by model performance")
     P("methods.null.n_seeds", int(RN.setup("n_seeds")), lambda v: {4: "four"}.get(v, str(v)), "four",
       "tables/null_setup.csv n_seeds (selection.json best.all_seeds)", "(four seeds; training as for the evaluators)")
 
     # simulated neurons with a patchy surround (Model C'')
-    gsrc = "tables/null_patchy.csv (final_summary null_ground_truth: radius = diameter / 2 / sigma)"
+    gsrc = "tables/null_patchy.csv (radius = diameter / 2 / sigma)"
 
     def gtm(key):
         v = RN.patchy(key)
@@ -741,7 +737,7 @@ def nulls(F, rows):
       note="the calibration file gives 3.27 sigma, as this run (3.28 sigma)")
     R("methods.patchy.C_whole", C1["whole"], fx(1, True), "+32.2", gsrc + " (C, beta 1.2)", "($\\beta$ = 1.2; +32.2\\%)")
     R("methods.patchy.C_beyond", C1["beyond"], fx(1, True), "+10.9", gsrc + " (C, beta 1.2)", "and +10.9\\% remained beyond")
-    P("methods.patchy.C_beta", 1.2, "{:g}", "1.2", "pipeline/mouse/null_gt_panel.py (not yet ported; model key 'C (β 1.2)')", "($\\beta$ = 1.2; +32.2\\%)")
+    P("methods.patchy.C_beta", 1.2, "{:g}", "1.2", "analysis/5_null_models/null_gt_panel.py (model key 'C (β 1.2)')", "($\\beta$ = 1.2; +32.2\\%)")
     R("methods.patchy.dot_scale", C2["scale"] if C2["scale"] else A["scale"], fx(2), "1.67", gsrc + " mrf_dot_scale",
       "with dots and grid scaled by 1.67")
     P("methods.patchy.ring_radius", GT.FAC_RING_SIGMA, fx(1), "3.5", "mouse.ground_truth.FAC_RING_SIGMA", "(radius 3.5$\\sigma$, width $\\sigma$)")
@@ -749,8 +745,8 @@ def nulls(F, rows):
       "split into eight sectors of polar angle")
     P("methods.patchy.kappa", GT.FAC_PATCH_KAPPA, fx(0), "4", "mouse.ground_truth.FAC_PATCH_KAPPA", "(von Mises, $\\kappa$ = 4)")
     P("methods.patchy.oblique_deg", np.degrees(GT.FAC_PATCH_ORIS[1]), fx(0), "45", "mouse.ground_truth.FAC_PATCH_ORIS", "oblique ($\\pm$45\\textdegree{})")
-    P("methods.patchy.beta", 1, fint, "1", "pipeline/mouse/null_gt_panel.py (not yet ported; model key C'')", "At $\\beta$ = 1, the optimized surround")
-    P("methods.patchy.n_phases", None, None, "36", "pipeline/mouse/null_gt_panel.py (not yet ported)", "(MEI contrast, best of 36 phases)")
+    P("methods.patchy.beta", 1, fint, "1", "analysis/5_null_models/null_gt_panel.py (model key C'')", "At $\\beta$ = 1, the optimized surround")
+    P("methods.patchy.n_phases", None, None, "36", "analysis/5_null_models/null_gt_panel.py", "(MEI contrast, best of 36 phases)")
     # orientation shares of Fu et al.'s facilitatory surrounds (orientation_content.json, all analysed neurons)
     oc_ = release_table("mouse_orientation_content")
     sh = {k: oc_[f"fac_share_{k}"].dropna().tolist() for k in ("iso", "oblique", "orthogonal")}
@@ -764,7 +760,7 @@ def nulls(F, rows):
       "tables/null_patchy.csv neurons vs the Model A null-twin set (tables/null_models.csv); computed here",
       "we added to each of the same 150 Model A filters",
       note=f"the Model C'' set has {len(pn_neurons)} filters; only these are among the 150 Model A neurons of the null models above")
-    P("methods.patchy.three_sigma", 3, fint, "3", "pipeline/mouse/null_gt_beyond3s.py (not yet ported)", "inside a disk of radius 3$\\sigma$ on the Gabor center")
+    P("methods.patchy.three_sigma", 3, fint, "3", "analysis/5_null_models/null_gt_beyond3s.py", "inside a disk of radius 3$\\sigma$ on the Gabor center")
     P("methods.patchy.flat_share", 0.25, fx(2), "0.25", "orientation_content (22.5-deg bins of a flat spectrum)", "flat spectrum 0.25 each")
     ex = F["row4"]["k_no_peak"]["fs_columns"]
     R("methods.patchy.recorded_beyond", ex[0]["beyond_srf_low"], fx(1, True), "+1.8", SRC_FIG + " row4.k_no_peak.fs_columns[0]",
@@ -827,10 +823,10 @@ def gratings(rows):
                 R(f"methods.gratings.nopeak.iso_shift{ph}", med(col(rows, f"gr/iso{ph}", sel)), fx(1, True), letter,
                   src + "; computed here (no file held the medians)", sent)
     for ph in (90, 180, 270):
-        P(f"methods.gratings.shift{ph}", ph, fint, str(ph), "pipeline/shared/mei_grating_centre_phase.py (not yet ported; iso_shift order)",
+        P(f"methods.gratings.shift{ph}", ph, fint, str(ph), "analysis/4_surround_controls/mei_grating_centre_phase.py (iso_shift order)",
           "Shifting the iso grating by 90\\textdegree{}, 180\\textdegree{} or 270\\textdegree{} of phase")
-    # grating as the centre with an iso / orthogonal ring (grating_surrounds.json; final_summary section 5)
-    gsrc = SRC_TABLE + " grating/iso (grating_surrounds.json surround.centre), final_summary section 5"
+    # grating as the centre with an iso / orthogonal ring (grating_surrounds.json)
+    gsrc = SRC_TABLE + " grating/iso (grating_surrounds.json surround.centre)"
     for grp, sel, letters in (("peak", peak, ("$-$6.7", "25", "+21.9")), ("nopeak", nopeak, ("+6.1", "82", "+27.4"))):
         sub = [r for r in rows if sel(r) and "grating/iso" in r]
         iso, opt = col(sub, "grating/iso"), col(sub, "facilitatory/x0")
@@ -847,7 +843,7 @@ def gratings(rows):
     P("methods.gratings.n_phases_iso", len(PHASES_36), fint, "36", "common.size_tuning.PHASES_36", "(best of 36 phases, on the evaluator)")
     for k, letter, sent in (("blur_px", "1", "smoothed by 1 pixel"),
                             ("n_phases_ortho", "4", "ortho gratings were averaged over 4 phases")):
-        P(f"methods.gratings.{k}", None, None, letter, "pipeline/shared/mei_grating_surrounds.py, mei_grating_centre_phase.py (not yet ported)", sent)
+        P(f"methods.gratings.{k}", None, None, letter, "analysis/4_surround_controls/mei_grating_surrounds.py, mei_grating_centre_phase.py", sent)
 
 
 # ==== natural surrounds (Fig. 1i) and surround modulation beyond sRF_low ============================================
@@ -868,7 +864,7 @@ def natural(F):
     R("main.natural.best10", sm["nat_best"]["median"], fx(0, True), "+6", msrc, "(median, +6\\%)")
     R("main.natural.scrambled", sm["scr_of_best"]["median"], fx(0, True), "$-$1", msrc, "($-$1\\% and $-$4\\%)")
     R("main.natural.random", sm["random"]["median"], fx(0, True), "$-$4", msrc, "($-$1\\% and $-$4\\%)")
-    P("main.natural.best_pct", 10, fint, "10", "pipeline/shared/natural_top20_pscr.py (not yet ported; best 2 of 20)",
+    P("main.natural.best_pct", 10, fint, "10", "analysis/4_surround_controls/natural_top20_pscr.py (best 2 of 20)",
       "the best 10\\% of the natural surrounds facilitated")
     R("methods.natural.n_modulation", sm["n"], fint, "858", msrc, "in the same 858 neurons")
     R("methods.natural.fac", sm["fac"]["median"], fx(1, True), "+13.1", msrc, "the re-optimized facilitatory surround itself gave +13.1\\%")
@@ -878,7 +874,7 @@ def natural(F):
     R("methods.natural.scrambled", sm["scr_of_best"]["median"], fx(1, True), "$-$1.3", msrc, "the two best natural surrounds gave $-$1.3\\%")
     R("methods.natural.grating_iso", sm["grating_iso"]["median"], fx(1, True), "$-$6.5", msrc, "they gave $-$6.5\\% (iso) and $-$7.2\\% (ortho)")
     R("methods.natural.grating_ortho", sm["grating_ortho"]["median"], fx(1, True), "$-$7.2", msrc, "they gave $-$6.5\\% (iso) and $-$7.2\\% (ortho)")
-    nsrc = "pipeline/shared/natural_surround_pool.py, natural_rsa.py, natural_top20_pscr.py (not yet ported)"
+    nsrc = "analysis/4_surround_controls/natural_rsa.py, natural_top20_pscr.py"
     for k, letter, sent in (("pool_size", "10,000", "unique full-field images of the dataset (about 10,000"),
                             ("n_best", "20", "and the 20 images whose centers drove"),
                             ("surround_sd", "0.1", "scaled to the surround's SD of 0.1"),
@@ -1070,7 +1066,7 @@ def invivo():
 def insilico_crop(rows):
     """The far-only criterion on the 1,330 in silico neurons: S5 crop (surround_outside_gsf s5_near_only) on the
     evaluator; geometry on the main set's records (Fu et al.'s images; sRF_low disk on the size-tuning centre), both
-    in the release's tables/insilico_crop.csv. Computed here (final_summary.py had the two values typed in)."""
+    in the release's tables/insilico_crop.csv."""
     t = RI.insilico_crop()
     ix = {(s, f"u{u}"): i for i, (s, u) in enumerate(zip(t.scan, t.unit_id))}
     d = []
@@ -1102,9 +1098,9 @@ def _replication_summary():
 
 
 def replication():
-    """Read from replication_summary.json (scripts/shared/replication_summary.py of the original repository; not ported)."""
+    """Read from replication_summary.json (the replication run itself is not part of this repository)."""
     S = _replication_summary()
-    src = "release tables/mouse_replication*.csv (results/mouse/replication_summary.json; original scripts/shared/replication_summary.py, NOT YET PORTED)"
+    src = "release tables/mouse_replication*.csv (results/mouse/replication_summary.json; the replication run is not part of this repository)"
     rep, ref = S["replication"], S["main_all"]
     R("methods.models.replication_n", rep["n"], fint, "1,326", src, "excluding the first (1,326 neurons)")
     deg = ("lo", "hi", "mei", "sup_size", "fac_size", "mrf_vivo", "mrf_model")
@@ -1129,41 +1125,40 @@ def parameters():
     from fu2026_letter_reply.mouse import GEOMETRY as G
     R("methods.data.n_mice_size_tuning", 5, fint, "5", "results/mouse/matisse_size/summary.json (fast scans; see methods.srf_vivo)",
       "was recorded in 5 other awake mice")
-    P("methods.models.replication_per_scan", N_PER_SCAN, fint, "150", "config.N_PER_SCAN (replication draw: original "
-      "scripts/run_fu_replication.sh, not yet ported)", "on a second random draw of 150 neurons per scan")
+    P("methods.models.replication_per_scan", N_PER_SCAN, fint, "150", "config.N_PER_SCAN (the replication draw; its run is not part of this repository)", "on a second random draw of 150 neurons per scan")
     P("methods.evaluators.n_test_images", 100, fint, "100", "Fu et al.'s test tier (100 repeated images)",
       "Across the 100 held-out test images")
-    P("main.srf.high_contrast", 100, fint, "100", "pipeline/shared/size_tuning.py (curve_100; not yet ported)",
+    P("main.srf.high_contrast", 100, fint, "100", "analysis/2_field_sizes/size_tuning.py (curve_100)",
       "at 100\\% contrast (sRF\\textsubscript{high}) and at low contrast")
     P("main.nopeak.si_threshold", PEAK_SI, "{:g}", "0.05", "config.PEAK_SI", "the size tuning reached a plateau (SI $<$ 0.05)")
     P("legend.groups.si_threshold_nopeak", PEAK_SI, "{:g}", "0.05", "config.PEAK_SI", "neurons without one SI $<$ 0.05 (n = 471)")
     P("methods.srf_models.si_threshold_nopeak", PEAK_SI, "{:g}", "0.05", "config.PEAK_SI", "and neurons with SI $<$ 0.05 to have none")
     P("methods.srf_models.si_contrast", 100, fint, "100", "summation_rule.json si100", "on the unsmoothed curve at 100\\% contrast")
-    P("methods.srf_models.screen_contrast", 100, fint, "100", "pipeline/shared/preferred_grating.py (not yet ported)",
+    P("methods.srf_models.screen_contrast", 100, fint, "100", "analysis/2_field_sizes/preferred_grating.py",
       "and 36 phases at 100\\% contrast, inside a disk")
-    P("methods.srf_models.size_contrast", 100, fint, "100", "pipeline/shared/size_tuning.py (not yet ported)",
+    P("methods.srf_models.size_contrast", 100, fint, "100", "analysis/2_field_sizes/size_tuning.py",
       "at the screening phase, at 100\\% Michelson contrast")
     P("methods.srf_vivo.bound_lo", 10, fint, "10", "results/mouse/matisse_size/summary.json units.size.D", "bounded by 10\\textdegree{} and 70\\textdegree{}")
     P("methods.srf_vivo.bound_hi", 70, fint, "70", "results/mouse/matisse_size/summary.json units.size.D", "bounded by 10\\textdegree{} and 70\\textdegree{}")
-    P("methods.srf_vivo.model_disk_max", 70, fint, "70", "pipeline/mouse/matisse_model_size.py (not yet ported)",
+    P("methods.srf_vivo.model_disk_max", 70, fint, "70", "analysis/3_in_vivo/matisse_model_size.py",
       "presented this static pattern in disks of 0--70\\textdegree{}")
-    P("methods.srf_vivo.model_disks", None, None, "10, 20, \\ldots, 70", "pipeline/mouse/matisse_model_size.py (not yet ported)",
+    P("methods.srf_vivo.model_disks", None, None, "10, 20, \\ldots, 70", "analysis/3_in_vivo/matisse_model_size.py",
       "among 10, 20, \\ldots, 70\\textdegree{}")
     P("methods.reopt.ci_pct", 95, fint, "95", "figures/fig1_parts.ci_median", "+13.6\\% (95\\% CI 12.7--14.6")
     P("methods.patchy.ci_pct", 95, fint, "95", "figures/fig1_parts.ci_median", "(median; 95\\% CI 30.1--31.4)")
     P("methods.gratings.footprint_blur", 1, fint, "1", "common.energy.energy_hull (sigma=1.0)", "filled to its convex hull and blurred by 1 pixel")
-    P("methods.natural.n_images_avg", None, None, "20", "pipeline/shared/natural_rsa.py (not yet ported)", "averaged over the 20 images")
-    P("methods.natural.of_n", None, None, "20", "pipeline/shared/natural_top20_pscr.py (not yet ported)", "The best 10\\% (2 of 20)")
+    P("methods.natural.n_images_avg", None, None, "20", "analysis/4_surround_controls/natural_rsa.py", "averaged over the 20 images")
+    P("methods.natural.of_n", None, None, "20", "analysis/4_surround_controls/natural_top20_pscr.py", "The best 10\\% (2 of 20)")
     for ph in (0, 90, 180, 270):
-        P(f"methods.natural.grating_phase{ph}", ph, fint, str(ph), "pipeline/shared/natural_top20_pscr.py (not yet ported)",
+        P(f"methods.natural.grating_phase{ph}", ph, fint, str(ph), "analysis/4_surround_controls/natural_top20_pscr.py",
           "averaged over 4 phases (0\\textdegree{}, 90\\textdegree{}, 180\\textdegree{} and 270\\textdegree{})")
     R("methods.invivo.n_fu_scans", len(FU_SCANS), fint, "9", "config.FU_SCANS", "(the 9 scans above and a tenth")
     P("methods.invivo.far1_thr", 1, fint, "1", "s5_invivo_faronly --thr 0.01", "Neurons with at most 1\\% of the removed energy")
-    P("methods.mrf.threshold_reason", 25, fint, "25", "MRF definition (d25; pipeline/mouse/dotmap_fits.py, not yet ported)",
+    P("methods.mrf.threshold_reason", 25, fint, "25", "MRF definition (d25; analysis/3_in_vivo/dotmap_fits.py)",
       "its threshold at 25\\% of the peak is lower")
     P("methods.invivo.si_threshold_big", PEAK_SI, "{:g}", "0.05", "config.PEAK_SI", "83\\% with SI $\\geq$ 0.05)")
     P("methods.invivo.si_threshold_crop", PEAK_SI, "{:g}", "0.05", "config.PEAK_SI", "86\\% with SI $\\geq$ 0.05)")
-    P("methods.patchy.three_sigma_ci", 3, fint, "3", "pipeline/mouse/null_gt_beyond3s.py (not yet ported)", "(8.6--9.8) beyond 3$\\sigma$")
+    P("methods.patchy.three_sigma_ci", 3, fint, "3", "analysis/5_null_models/null_gt_beyond3s.py", "(8.6--9.8) beyond 3$\\sigma$")
     P("legend.d.greyscale_bits", 8, fint, "8", "figures/fig1.py (d: 8-bit screen values, figure1.json row2.d_greyscale_8bit)",
       "Gray scale in 8-bit screen values")
     from fu2026_letter_reply.common import size_tuning as ST
@@ -1202,7 +1197,7 @@ def parameters():
     for k, letter in (("mei", "31.3"), ("fac", "51.4"), ("sup", "46.1")):
         L(f"methods.mei.chord_fu_{k}", letter, "Fu et al. (2026), Fig. 2B", sent)
     # size tuning on the models
-    tsrc = "pipeline/shared/size_tuning.py, preferred_grating.py, rf_mapping.py (not yet ported)"
+    tsrc = "analysis/2_field_sizes/size_tuning.py, preferred_grating.py, rf_mapping.py"
     for k, letter, sent in (("dot_px", "4", "square dots (4 pixels, 7.75\\textdegree{})"),
                             ("n_ori", "36", "The preferred grating was the best of 36 orientations"),
                             ("n_sf", "21", "21 spatial frequencies (0.01--0.16 cycles per degree"),
@@ -1215,7 +1210,7 @@ def parameters():
     P("methods.srf_models.max_disk", 2 * G.max_disk_radius_deg, fx(0), "70", "mouse.GEOMETRY.max_disk_radius_deg (diameter)",
       "disks of 0--70\\textdegree{} diameter in 41 steps")
     P("methods.srf_models.dot_deg", 4 * G.deg_per_px, fx(2), "7.75", "4 px x mouse.GEOMETRY.deg_per_px", "square dots (4 pixels, 7.75\\textdegree{})")
-    P("methods.srf_models.contrast_factor", None, None, "$\\sqrt{2}$", "pipeline/shared/centre_contrast.py (not yet ported)",
+    P("methods.srf_models.contrast_factor", None, None, "$\\sqrt{2}$", "common.units.equal_rms_amplitude (amplitude of a sinusoid = sqrt(2) x RMS)",
       "to $\\sqrt{2}$ times the median RMS contrast of the MEIs inside")
     P("methods.srf_models.slope_rate", 100 * ST.SLOPE_RATE, "{:g}", "0.1", "common.size_tuning.SLOPE_RATE",
       "grows by less than 0.1\\% per degree")
@@ -1343,16 +1338,16 @@ def macaque():
     # -- Methods "Macaque model": model and settings
     sent = "and its 252 neurons with a test correlation above 0.75"
     R("methods.macaque.n_neurons", mc["n"], fint, "252", "tables/macaque_setup.csv n_neurons", sent)
-    P("methods.macaque.test_corr_min", None, "{:g}", "0.75", "macaque.twin (correlations.npy); pipeline/macaque/run_published.py", sent)
+    P("methods.macaque.test_corr_min", None, "{:g}", "0.75", "macaque.twin (correlations.npy); analysis/6_macaque/run_published.py", sent)
     P("methods.macaque.n_networks", None, fint, "5", "macaque.twin.stage_members (n=5)", "an ensemble of 5 networks")
-    P("methods.macaque.mask_z", None, "{:g}", "1.5", "published function of Fu et al. (pipeline/macaque/make_records.py)", "masks (z-score 1.5)")
+    P("methods.macaque.mask_z", None, "{:g}", "1.5", "published function of Fu et al. (analysis/6_macaque/make_records.py)", "masks (z-score 1.5)")
     P("methods.macaque.surround_sd", None, "{:.2f}", "0.10", "macaque.surround_opt.optimize_surrounds surround_std=0.10", "surrounds (SD 0.10)")
     sent = "spatial frequencies 0.37--5.9 cycles per degree"
-    P("methods.macaque.sf_lo", None, "{:g}", "0.37", "pipeline/shared/run_mrf_gsf.sh (--sf-min 0.37, GRATING_WINDOW=mei)", sent)
-    P("methods.macaque.sf_hi", None, "{:g}", "5.9", "pipeline/shared/run_mrf_gsf.sh (--sf-max 5.9)", sent)
+    P("methods.macaque.sf_lo", None, "{:g}", "0.37", "analysis/2_field_sizes/run_mrf_gsf.sh (--sf-min 0.37, GRATING_WINDOW=mei)", sent)
+    P("methods.macaque.sf_hi", None, "{:g}", "5.9", "analysis/2_field_sizes/run_mrf_gsf.sh (--sf-max 5.9)", sent)
     R("methods.macaque.mei_contrast", 100 * mc["michelson"], fx(1), "14.6", "tables/macaque_setup.csv mei_michelson_median",
       "the MEI's contrast, 14.6\\% Michelson")
-    P("methods.macaque.slope_rate", None, fint, "5", "pipeline/shared/slope_rate_calibration.py (5 %/deg of the range)",
+    P("methods.macaque.slope_rate", None, fint, "5", "analysis/6_macaque/slope_rate_calibration.py (5 %/deg of the range)",
       "the slope criterion was 5\\% of the range per degree")
     P("methods.macaque.field_sigma", None, fint, "3", "results/macaque/slope_rate_calibration.json (Model A / B simulated neurons)",
       "at about 3$\\sigma$")
@@ -1360,8 +1355,8 @@ def macaque():
     lowcyc = sv["base"]["share_sf_le_074"]
     R("methods.macaque.low_sf_share", lowcyc, fthird, "a third", ss + " summary.base.share_sf_le_074 (preferred SF <= 0.74 cpd, i.e. under 0.6 cycles in the 0.6-deg window)",
       "In a third of the neurons, the preferred grating had less than 0.6 cycles")
-    P("methods.macaque.low_sf_cycles", None, "{:g}", "0.6", "pipeline/macaque/test_grating_screen_variants.py", "had less than 0.6 cycles across the MEI-sized disk")
-    P("methods.macaque.sf_floor_cycles", 1, lambda v: "one", "one", "pipeline/macaque/set_floor_grating.py (SF floor, one cycle per MEI window)",
+    P("methods.macaque.low_sf_cycles", None, "{:g}", "0.6", "analysis/6_macaque/test_grating_screen_variants.py", "had less than 0.6 cycles across the MEI-sized disk")
+    P("methods.macaque.sf_floor_cycles", 1, lambda v: "one", "one", "analysis/6_macaque/set_floor_grating.py (SF floor, one cycle per MEI window)",
       "grating to at least one cycle across that disk")
     changed = int(t.grating_changed.sum())
     sent = "This changed the grating in 119 of 233 neurons"
@@ -1462,13 +1457,13 @@ def macaque():
     sent = "chosen by eye among the 43 neurons whose"
     R("methods.macaque.a_candidates", len(cand), fint, "43", "tables/macaque_neurons.csv a_candidate_rank (re-derived: |sRF_high/MEI - 1| <= 0.1, sRF_low >= sRF_high, "
       "floored grating within 15 deg of the MEI orientation, second-model facilitation > 5% whole and > 0 re-optimized: the same 43)", sent)
-    P("methods.macaque.a_tol", None, fint, "10", "pipeline/macaque (candidate sheet)", "sRF\\textsubscript{high} was within 10\\% of the MEI")
-    P("methods.macaque.a_ori", None, fint, "15", "pipeline/macaque (candidate sheet)", "whose preferred grating was within 15\\textdegree{} of the MEI's orientation")
-    P("methods.macaque.a_fac_min", None, fint, "5", "pipeline/macaque (candidate sheet)", "facilitated by more than 5\\% on the second model")
-    P("methods.macaque.f_n_outpaintings", None, fint, "120", "Fu et al. (2026), their two published outpainting sets (pipeline/macaque/supp_k_outpaint_scores.py)", "In Fig.~S1f, Fu et al.'s 120 outpaintings of each MEI")
+    P("methods.macaque.a_tol", None, fint, "10", "analysis/6_macaque/supp_candidates_search.py (selection of the Fig. S1a candidates)", "sRF\\textsubscript{high} was within 10\\% of the MEI")
+    P("methods.macaque.a_ori", None, fint, "15", "analysis/6_macaque/supp_candidates_search.py (selection of the Fig. S1a candidates)", "whose preferred grating was within 15\\textdegree{} of the MEI's orientation")
+    P("methods.macaque.a_fac_min", None, fint, "5", "analysis/6_macaque/supp_candidates_search.py (selection of the Fig. S1a candidates)", "facilitated by more than 5\\% on the second model")
+    P("methods.macaque.f_n_outpaintings", None, fint, "120", "Fu et al. (2026), their two published outpainting sets (analysis/6_macaque/supp_k_outpaint_scores.py)", "In Fig.~S1f, Fu et al.'s 120 outpaintings of each MEI")
     P("methods.macaque.f_energy", None, fint, "85", "figures/figS1.py (energy_hull 0.85)", "region holding 85\\% of the facilitatory surround's energy")
-    P("methods.macaque.j_n_candidates", None, fint, "20", "pipeline/macaque/k_ortho_candidates.py (top 20 by off-axis share)", "among the 20 neurons with the largest share")
-    P("methods.macaque.j_ori", None, fint, "45", "pipeline/macaque/k_ortho_candidates.py", "orientations more than 45\\textdegree{} from the MEI's dominant orientation")
+    P("methods.macaque.j_n_candidates", None, fint, "20", "analysis/6_macaque/k_ortho_candidates.py (top 20 by off-axis share)", "among the 20 neurons with the largest share")
+    P("methods.macaque.j_ori", None, fint, "45", "analysis/6_macaque/k_ortho_candidates.py", "orientations more than 45\\textdegree{} from the MEI's dominant orientation")
     # -- Fig. 1j: Gabor neurons (n003, n185, n089 in the order of the figure)
     J = ["n003", "n185", "n089"]
     gs = "tables/macaque_gabor.csv (run default) "
@@ -1550,7 +1545,7 @@ def srf2x():
     """sRF_high >= 2 x MRF against the size-tuning peak in vivo (tables/invivo_srf2x.csv: matisse_srf2x_crosstab.py; letter, first Results section and Methods)."""
     from fu2026_letter_reply import release_invivo as RI
     X = RI.srf2x()
-    src = "release tables/invivo_srf2x.csv (pipeline/mouse/matisse_srf2x_crosstab.py -> srf2x_crosstab.json)"
+    src = "release tables/invivo_srf2x.csv (analysis/3_in_vivo/matisse_srf2x_crosstab.py -> srf2x_crosstab.json)"
     m, f = (lambda k: X["measured", k]), (lambda k: X["fitted", k])  # noqa: E731
     sent = "In 20\\% of them, sRF\\textsubscript{high} was at least twice the MRF, as Coen-Cagli et al.\\ expect. Most of these neurons (64\\%) had no size-tuning peak"
     R("main.twox.share", m("share_2x"), fpct(0), "20", src, sent)

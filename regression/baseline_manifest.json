@@ -7,7 +7,7 @@
   "data": "FU26_DATA",
   "original_repo": "the original working repository"
  },
- "note": "inputs = every file the original Fig. 1 build (final_figure_ab.py) and number summary (final_summary.py) read, traced with regression/readtrace.py; outputs = what they wrote (re-run byte-identical / pixel-identical when frozen); values = the outputs' scalars; Figure 1 = the original script at the tag plus its Fig. 1k / heading layout change of 30 Nov 23:25 (the figure of the letter), built with the macaque set of Fig. S1 (SF floor)",
+ "note": "inputs = every file the original Fig. 1 build (final_figure_ab.py) and number summary (final_summary.py) read, traced with regression/readtrace.py; outputs = what they wrote (re-run byte-identical / pixel-identical when frozen); values = the outputs' scalars; Figure 1 = the original script at the tag plus its Fig. 1k / heading layout change of 30 Nov 23:25 (the figure of the letter), built with the macaque set of Fig. S1 (SF floor); Fig. 1k label 'In silico neuron' as in the letter's final figure",
  "inputs": [
   {
    "root": "baseline",
@@ -3242,14 +3242,14 @@
   {
    "root": "frozen",
    "path": "figure_rework.png",
-   "size": 1328510,
-   "sha256": "c4aa7274af02bbb7713a6165e1d9e34b3374cfc3a78fbf0d5612878cf281abee"
+   "size": 1327128,
+   "sha256": "ff278677b595cb6d10658bbf110e28b2aa8cbf2311ddde256a9fafccfc7c9841"
   },
   {
    "root": "frozen",
    "path": "figure_rework.pdf",
-   "size": 367853,
-   "sha256": "d11640289e2b46ea49bd0e585f6c25d130a4fdb7d267ecfbd096b08b05279bec"
+   "size": 367868,
+   "sha256": "f90a7ab0fec0b9116a4fe9c76e23ee1a15b914e40fd8317bf6bbae79f2b5fbd3"
   },
   {
    "root": "frozen",

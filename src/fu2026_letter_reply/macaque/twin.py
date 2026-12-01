@@ -100,7 +100,7 @@ class MacaqueTwin(Twin):
 
     def __init__(self, device="cuda", model=None, role="shipped"):
         """``role='seedsib'``: the seed sibling, the shipped architecture retrained with seeds 11-15
-        (FU26_DATA/models/macaque_seedsib/ensemble, pipeline/macaque/validate_macaque_seeds.py; datasets ending in _seedsib)."""
+        (FU26_DATA/models/macaque_seedsib/ensemble, analysis/6_macaque/validate_macaque_seeds.py; datasets ending in _seedsib)."""
         self.device, self.role = device, role
         if model is None:
             wd = None

@@ -23,7 +23,7 @@ import pandas as pd
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "release"))
-sys.path.insert(0, str(REPO / "pipeline" / "mouse"))
+sys.path.insert(0, str(REPO / "analysis" / "3_in_vivo"))
 from columns import COLUMNS, define  # noqa: E402
 
 from fu2026_letter_reply.config import FU_SCANS, eval_set, main_set  # noqa: E402
@@ -41,7 +41,7 @@ EXAMPLES = {
     "26872-7-18:u6477": ("rec", "gratings"),                          # h: neuron 1
     "28543-3-18:u4813": ("rec", "gratings"),                          # h: neuron 2
 }
-NATURAL_EXAMPLE = "28340-2-18:u6393"                                  # i: natural surrounds (final_figure_j_examples)
+NATURAL_EXAMPLE = "28340-2-18:u6393"                                  # i: natural surrounds
 EXAMPLES[NATURAL_EXAMPLE] = ("natural",)
 
 T = "mouse_scans"
