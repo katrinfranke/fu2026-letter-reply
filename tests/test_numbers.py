@@ -1,7 +1,7 @@
 """numbers.py: the LaTeX formatting of computed values, the text check, and (when it exists) the written numbers.json.
 
 The full build needs the lab's result tree (``python -m fu2026_letter_reply.numbers``, ~40 s); here only its output is
-checked. Set LETTER_MAIN_TEX / LETTER_LEGEND_TEX to the letter's main.tex and Figure1_legend.tex (commit 18eaae7) to
+checked. Set LETTER_MAIN_TEX / LETTER_LEGEND_TEX to the letter's main.tex and Figure1_legend.tex (the submitted version) to
 check every entry's sentence against the text.
 """
 import json

@@ -32,7 +32,7 @@ figure1.json: 340 original values, 11 removed on purpose, 0 missing, 0 new, 0 di
 figure1.png: 0 pixels differ from the frozen figure_rework.png
 figS1.png: 0 pixels differ from the frozen supp_figure_macaque_floor.png
 figS1.json: 192 frozen values, 0 different or missing
-numbers.json: 521 result values, 0 differ from the expected ones; 0 differ from the letter (known list: docs/numbers.md)
+numbers.json: 531 result values, 0 differ from the expected ones; 0 differ from the letter (known list: docs/numbers.md)
 REGRESSION OK
 outputs: .../work/quickstart (figure1.png, figure1.pdf, figure1.json, figS1.png, figS1.pdf, figS1.json, numbers.json)
 ```
@@ -74,7 +74,7 @@ What is not public (model weights, single-trial data) is listed in `DATA.md`.
 ## What is checked, and what is not
 
 - **Figure 1, Figure S1 and all numbers** are rebuilt from the data release and compared with the original analysis run: both figures
-  pixel for pixel, the values Figure S1 records (`figS1.json`) and the 521 computed numbers value by value (`regression/`). This is what
+  pixel for pixel, the values Figure S1 records (`figS1.json`) and the 531 computed numbers value by value (`regression/`). This is what
   the quick start does.
 - **The selection in Figure S1f** (the two of Fu et al.'s 120 outpaintings most similar to the facilitatory surround) is recomputed from
   the released scores of all 120; only the four outpaintings shown are released as images, so the scores themselves are taken as given.

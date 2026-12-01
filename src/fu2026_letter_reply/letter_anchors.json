@@ -16,7 +16,7 @@
   "letter": "0.9"
  },
  "legend.k.n_nopeak": {
-  "sentence": "Medians with a peak (n = 858): optimized surround +21.9\\%, iso $-$2.2\\% (41\\% of neurons facilitated), ortho $-$6.6\\%; without a peak (n = 471): +27.4\\%, +7.7\\% (84\\%) and $-$1.0\\%.",
+  "sentence": "neurons; n = 471), drawn to scale",
   "letter": "471"
  },
  "main.groups.n_nopeak": {
@@ -72,7 +72,7 @@
   "letter": "389"
  },
  "main.mrf.srf_high_over_mrf": {
-  "sentence": "in an independent dataset, was 0.9 times the MRF and hence smaller than the MEI",
+  "sentence": "1.5 times the size of the MRFs of the same neurons, (ii) the sRF at high contrast (sRF\\textsubscript{high}), measured in an independent dataset, was 20\\textdegree{} (0.9 times the MRF) and thus smaller than the MEI (25\\textdegree{}; medians;",
   "letter": "0.9"
  },
  "main.mrf.srf_high_over_mrf_median": {
@@ -88,7 +88,7 @@
   "letter": "20"
  },
  "main.nopeak.iso": {
-  "not_printed": "not printed in the letter since b50d2f6 (1 Dec 2026); the sentence is the last printed wording"
+  "not_printed": "not printed in the submitted letter; the sentence is the last printed wording"
  },
  "main.nopeak.mrf_vivo": {
   "sentence": "The MRF mapped in vivo, however, was about half their size (17\\textdegree{}) and as large as in the neurons with a size-tuning peak (Fig.~1k, left and middle).",
@@ -115,15 +115,15 @@
   "letter": "$-$1.8"
  },
  "main.patchy.mrf_with": {
-  "sentence": "facilitated by +30.8\\% (median; 95\\% CI 30.1--31.4), by +9.2\\% (8.6--9.8) beyond 3$\\sigma$ and by +2.7\\% (2.3--3.1) beyond sRF\\textsubscript{low}; the MRF lay at 2.2$\\sigma$ (radius) and sRF\\textsubscript{low} at 4.0$\\sigma$.",
+  "sentence": "Their MRF lay at 2.2$\\sigma$ (radius) and their sRF\\textsubscript{low} at 4.0$\\sigma$.",
   "letter": "2.2"
  },
  "main.patchy.mrf_without": {
-  "sentence": "The same filters without the surround (Model A) gave +21.6\\%, the contribution of the fringe of the center filter that Coen-Cagli et al.\\ describe, with the MRF at 2.1$\\sigma$, sRF\\textsubscript{low} at 3.3$\\sigma$ and nothing beyond it.",
+  "sentence": "The same filters without the surround (Model A) gave +21.6\\%, the contribution of the fringe of the center filter that Coen-Cagli et al.\\ describe, with the MRF at 2.1$\\sigma$, sRF\\textsubscript{low} at 3.3$\\sigma$ and no facilitation beyond it.",
   "letter": "2.1"
  },
  "main.perf.evaluator_agreement": {
-  "not_printed": "not printed in the letter since b50d2f6 (1 Dec 2026); the sentence is the last printed wording"
+  "not_printed": "not printed in the submitted letter; the sentence is the last printed wording"
  },
  "main.perf.test_corr_median": {
   "sentence": "For the neurons of Fu et al., each recorded neuron has an in silico neuron, which predicts its response to any image (held-out natural images, r = 0.61 $\\pm$ 0.12, median $\\pm$ SD;",
@@ -170,14 +170,14 @@
   "letter": "20"
  },
  "main.twox.share_nopeak": {
-  "not_printed": "not printed in the letter since b50d2f6 (1 Dec 2026); the sentence is the last printed wording"
+  "not_printed": "not printed in the submitted letter; the sentence is the last printed wording"
  },
  "methods.invivo.insilico_n": {
-  "sentence": "For the 470 of the 1,330 in silico neurons that met this last criterion, cropping",
+  "sentence": "Of the 1,330 in silico neurons, 470 met this second criterion.",
   "letter": "470"
  },
  "methods.invivo.insilico_of": {
-  "sentence": "For the 470 of the 1,330 in silico neurons that met this last criterion, cropping their",
+  "sentence": "Of the 1,330 in silico neurons, 470 met this second criterion.",
   "letter": "1,330"
  },
  "methods.invivo.n_experiments_crop": {
@@ -185,31 +185,31 @@
   "letter": "5"
  },
  "methods.macaque.floor_changed": {
-  "sentence": "This changed the grating in 116 of 233 neurons and left the median summation fields unchanged",
+  "sentence": "This changed the grating in 116 of 233 neurons.",
   "letter": "116"
  },
  "methods.macaque.floor_of": {
-  "sentence": "This changed the grating in 116 of 233 neurons and left the median summation fields unchanged",
+  "sentence": "This changed the grating in 116 of 233 neurons.",
   "letter": "233"
  },
  "methods.mei.chord_fac": {
-  "sentence": "26865-5-17, the longest chords here were 29.5\\textdegree{} (MEI), 52.8\\textdegree{} (facilitatory) and 49.0\\textdegree{} (suppressive),",
+  "sentence": "diameters were 26.3\\textdegree{} (MEI), 47.5\\textdegree{} (facilitatory) and 43.6\\textdegree{} (suppressive), and the median longest chords 29.5\\textdegree{}, 52.8\\textdegree{} and 49.0\\textdegree{}.",
   "letter": "52.8"
  },
  "methods.mei.chord_mei": {
-  "sentence": "larger values: for scan 26865-5-17, the longest chords here were 29.5\\textdegree{} (MEI), 52.8\\textdegree{} (facilitatory) and",
+  "sentence": "the median equal-area diameters were 26.3\\textdegree{} (MEI), 47.5\\textdegree{} (facilitatory) and 43.6\\textdegree{} (suppressive), and the median longest chords 29.5\\textdegree{}, 52.8\\textdegree{} and 49.0\\textdegree{}.",
   "letter": "29.5"
  },
  "methods.mei.chord_sup": {
-  "sentence": "were 29.5\\textdegree{} (MEI), 52.8\\textdegree{} (facilitatory) and 49.0\\textdegree{} (suppressive), against means of 31.3\\textdegree{},",
+  "sentence": "26.3\\textdegree{} (MEI), 47.5\\textdegree{} (facilitatory) and 43.6\\textdegree{} (suppressive), and the median longest chords 29.5\\textdegree{}, 52.8\\textdegree{} and 49.0\\textdegree{}.",
   "letter": "49.0"
  },
  "methods.models.conversion_rel_err": {
-  "sentence": "to a median relative error of at most 6 $\\times$ 10\\textsuperscript{-5}",
+  "sentence": "The converted models reproduce Fu et al.'s stored responses with a median relative error of at most 6 $\\times$ 10\\textsuperscript{-5} per scan.",
   "letter": "6 $\\times$ 10\\textsuperscript{-5}"
  },
  "methods.null.sup_reopt_A": {
-  "sentence": "suppressive surrounds re-optimized beyond sRF\\textsubscript{low} by $-$0.4\\% and $-$4.6\\%; on the evaluators, by $-$0.8\\% and $-$3.5\\% (Fig.~1g,",
+  "sentence": "surrounds of Fu et al.'s procedure changed the response by $-$21.2\\% (Model A) and $-$23.3\\% (Model B), and the surrounds re-optimized beyond sRF\\textsubscript{low} by $-$0.4\\% and $-$4.6\\%; on the evaluators, by $-$0.8\\% and $-$3.5\\% (Fig.~1g, red).",
   "letter": "$-$0.4"
  },
  "methods.null.sup_reopt_B": {
@@ -233,19 +233,19 @@
   "letter": "3.3"
  },
  "methods.patchy.same_filters": {
-  "sentence": "Based on their Model C, we added to each of 150 Model A filters (64 of them among the Model A neurons above) a facilitatory surround that",
+  "sentence": "Based on their Model C, we added a facilitatory surround to each of 150 Model A filters (64 of them among the Model A neurons above).",
   "letter": "64"
  },
  "methods.patchy.simulated_beyond": {
-  "sentence": "with the MEI unchanged; in the in silico neuron, +1.8\\% of +19.9\\% facilitation remained beyond sRF\\textsubscript{low}, and in the simulated neuron of Fig.~1k (right), +1.6\\% of +34.9\\%.",
+  "sentence": "in Fig.~1k, left (labeled In silico neuron), in which +1.8\\% of +19.9\\% facilitation remained beyond sRF\\textsubscript{low}; in the simulated neuron of Fig.~1k, right, +1.6\\% of +34.9\\% remained.",
   "letter": "+1.6"
  },
  "methods.patchy.simulated_whole": {
-  "sentence": "MEI unchanged; in the in silico neuron, +1.8\\% of +19.9\\% facilitation remained beyond sRF\\textsubscript{low}, and in the simulated neuron of Fig.~1k (right), +1.6\\% of +34.9\\%.",
+  "sentence": "left (labeled In silico neuron), in which +1.8\\% of +19.9\\% facilitation remained beyond sRF\\textsubscript{low}; in the simulated neuron of Fig.~1k, right, +1.6\\% of +34.9\\% remained.",
   "letter": "+34.9"
  },
  "methods.srf_models.less_strict_max": {
-  "sentence": "(0.2--0.5\\% per degree), which give smaller fields, left up to +2\\% facilitation beyond the field on the evaluators of the null models.",
+  "sentence": "Less strict criteria (0.2--0.5\\% per degree) give smaller fields and left up to +2\\% facilitation beyond the field on the evaluators of the null models.",
   "letter": "+2"
  },
  "methods.srf_models.null_beyond_A": {
@@ -281,31 +281,31 @@
   "letter": "3.03"
  },
  "methods.srf_vivo.check_offset": {
-  "sentence": "center lay within 10\\textdegree{} of the aperture center (n = 389; 5\\textdegree{}, n = 123, gave a median sRF\\textsubscript{high} / MRF of",
+  "sentence": "Other analysis choices gave similar medians of sRF\\textsubscript{high} / MRF: 0.75 for neurons with an MRF center within 5\\textdegree{} of the aperture center (n = 123), 0.76 with a difference of integrated Gaussians fitted to the curves, and 0.85 with the preferred orientation rather than",
   "letter": "5"
  },
  "methods.srf_vivo.dog_ratio": {
-  "sentence": "of integrated Gaussians to the curves gave a similar ratio (0.76), as did choosing the preferred orientation rather than the best",
+  "sentence": "analysis choices gave similar medians of sRF\\textsubscript{high} / MRF: 0.75 for neurons with an MRF center within 5\\textdegree{} of the aperture center (n = 123), 0.76 with a difference of integrated Gaussians fitted to the curves, and 0.85 with the preferred orientation rather than the best direction.",
   "letter": "0.76"
  },
  "methods.srf_vivo.map_rel_min": {
-  "sentence": "0.7), their MRF lay inside the grid with a map reliability $\\geq$ 0.2 (split-half, 10 random splits, Spearman--Brown corrected), and their",
+  "sentence": "reliability of the response matrix $\\geq$ 0.9; correlation of the two cross-validated curves $\\geq$ 0.7), if their MRF lay inside the grid with a map reliability $\\geq$ 0.2 (split-half, 10 random splits, Spearman--Brown corrected), and if their MRF center lay within 10\\textdegree{} of the aperture center (n = 389).",
   "letter": "0.2"
  },
  "methods.srf_vivo.n": {
-  "sentence": "MRF center lay within 10\\textdegree{} of the aperture center (n = 389; 5\\textdegree{}, n = 123, gave a median sRF\\textsubscript{high} / MRF",
+  "sentence": "a map reliability $\\geq$ 0.2 (split-half, 10 random splits, Spearman--Brown corrected), and if their MRF center lay within 10\\textdegree{} of the aperture center (n = 389).",
   "letter": "389"
  },
  "methods.srf_vivo.n_5deg": {
-  "sentence": "10\\textdegree{} of the aperture center (n = 389; 5\\textdegree{}, n = 123, gave a median sRF\\textsubscript{high} / MRF of 0.75).",
+  "sentence": "Other analysis choices gave similar medians of sRF\\textsubscript{high} / MRF: 0.75 for neurons with an MRF center within 5\\textdegree{} of the aperture center (n = 123), 0.76 with a difference of integrated Gaussians fitted to the curves, and 0.85 with the preferred orientation rather than the best direction.",
   "letter": "123"
  },
  "methods.srf_vivo.pref_orientation_ratio": {
-  "sentence": "choosing the preferred orientation rather than the best direction (0.85).",
+  "sentence": "0.75 for neurons with an MRF center within 5\\textdegree{} of the aperture center (n = 123), 0.76 with a difference of integrated Gaussians fitted to the curves, and 0.85 with the preferred orientation rather than the best direction.",
   "letter": "0.85"
  },
  "methods.srf_vivo.ratio_5deg": {
-  "sentence": "n = 123, gave a median sRF\\textsubscript{high} / MRF of 0.75)",
+  "sentence": "Other analysis choices gave similar medians of sRF\\textsubscript{high} / MRF: 0.75 for neurons with an MRF center within 5\\textdegree{} of the aperture center (n = 123), 0.76 with a difference of integrated Gaussians fitted to the curves, and 0.85",
   "letter": "0.75"
  },
  "methods.stats.p_mice": {
@@ -351,5 +351,598 @@
  "table1.srf_high_model_noise": {
   "sentence": "Model, noise as {\\em in vivo}\\textsuperscript{b} & -- & -- & sRF\\textsubscript{high} & 20\\textdegree{}",
   "letter": "20"
+ },
+ "main.lit.awake_macaque_all": {
+  "sentence": "In awake macaques, sRF\\textsubscript{high} is 0.6--1.6 times the MRF\\cite{Kapadia1999,Gieselmann2008} (Table~1), and in mice, it is larger under anesthesia than in awake animals\\cite{Vaiceliunaite2013,Vangeneugden2019}.",
+  "letter": "0.6--1.6"
+ },
+ "main.mrf.n_mice_other": {
+  "sentence": "In 5 other mice, we now mapped each neuron's MRF with sparse noise and its sRF\\textsubscript{high} with disks of drifting oriented noise of increasing diameter (example",
+  "letter": "5"
+ },
+ "methods.alone.fac_beyond.alone": {
+  "sentence": "gave 0.118 alone and 0.304 with the MEI (2.6 times as much; more with the MEI in 96\\% of neurons), and facilitatory surrounds beyond sRF\\textsubscript{low} gave 0.036 and 0.112 (3.1 times; 93\\%).",
+  "letter": "0.036"
+ },
+ "methods.alone.fac_beyond.fold": {
+  "sentence": "alone and 0.304 with the MEI (2.6 times as much; more with the MEI in 96\\% of neurons), and facilitatory surrounds beyond sRF\\textsubscript{low} gave 0.036 and 0.112 (3.1 times; 93\\%).",
+  "letter": "3.1"
+ },
+ "methods.alone.fac_beyond.larger_pct": {
+  "sentence": "0.304 with the MEI (2.6 times as much; more with the MEI in 96\\% of neurons), and facilitatory surrounds beyond sRF\\textsubscript{low} gave 0.036 and 0.112 (3.1 times; 93\\%).",
+  "letter": "93"
+ },
+ "methods.alone.fac_beyond.with_mei": {
+  "sentence": "0.118 alone and 0.304 with the MEI (2.6 times as much; more with the MEI in 96\\% of neurons), and facilitatory surrounds beyond sRF\\textsubscript{low} gave 0.036 and 0.112 (3.1 times; 93\\%).",
+  "letter": "0.112"
+ },
+ "methods.alone.fac_whole.alone": {
+  "sentence": "Whole facilitatory surrounds gave 0.118 alone and 0.304 with the MEI (2.6 times as much; more with the MEI in 96\\% of neurons), and facilitatory surrounds beyond sRF\\textsubscript{low} gave 0.036 and 0.112 (3.",
+  "letter": "0.118"
+ },
+ "methods.alone.fac_whole.fold": {
+  "sentence": "Whole facilitatory surrounds gave 0.118 alone and 0.304 with the MEI (2.6 times as much; more with the MEI in 96\\% of neurons), and facilitatory surrounds beyond sRF\\textsubscript{low} gave 0.036 and 0.112 (3.1 times; 93\\%).",
+  "letter": "2.6"
+ },
+ "methods.alone.fac_whole.larger_pct": {
+  "sentence": "Whole facilitatory surrounds gave 0.118 alone and 0.304 with the MEI (2.6 times as much; more with the MEI in 96\\% of neurons), and facilitatory surrounds beyond sRF\\textsubscript{low} gave 0.036 and 0.112 (3.1 times; 93\\%).",
+  "letter": "96"
+ },
+ "methods.alone.fac_whole.with_mei": {
+  "sentence": "Whole facilitatory surrounds gave 0.118 alone and 0.304 with the MEI (2.6 times as much; more with the MEI in 96\\% of neurons), and facilitatory surrounds beyond sRF\\textsubscript{low} gave 0.036 and 0.112 (3.1 times; 93\\%).",
+  "letter": "0.304"
+ },
+ "methods.alone.sup_beyond.alone": {
+  "sentence": "Whole suppressive surrounds gave $-$0.074 alone and $-$0.504 with the MEI (6.8 times; 100\\%), and suppressive surrounds beyond sRF\\textsubscript{low} gave $-$0.055 and $-$0.337 (6.2 times; 98\\%).",
+  "letter": "$-$0.055"
+ },
+ "methods.alone.sup_beyond.fold": {
+  "sentence": "surrounds gave $-$0.074 alone and $-$0.504 with the MEI (6.8 times; 100\\%), and suppressive surrounds beyond sRF\\textsubscript{low} gave $-$0.055 and $-$0.337 (6.2 times; 98\\%).",
+  "letter": "6.2"
+ },
+ "methods.alone.sup_beyond.larger_pct": {
+  "sentence": "gave $-$0.074 alone and $-$0.504 with the MEI (6.8 times; 100\\%), and suppressive surrounds beyond sRF\\textsubscript{low} gave $-$0.055 and $-$0.337 (6.2 times; 98\\%).",
+  "letter": "98"
+ },
+ "methods.alone.sup_beyond.with_mei": {
+  "sentence": "Whole suppressive surrounds gave $-$0.074 alone and $-$0.504 with the MEI (6.8 times; 100\\%), and suppressive surrounds beyond sRF\\textsubscript{low} gave $-$0.055 and $-$0.337 (6.2 times; 98\\%).",
+  "letter": "$-$0.337"
+ },
+ "methods.alone.sup_whole.alone": {
+  "sentence": "Whole suppressive surrounds gave $-$0.074 alone and $-$0.504 with the MEI (6.8 times; 100\\%), and suppressive surrounds beyond sRF\\textsubscript{low} gave $-$0.055 and $-$0.337 (6.2 times; 98\\%).",
+  "letter": "$-$0.074"
+ },
+ "methods.alone.sup_whole.fold": {
+  "sentence": "Whole suppressive surrounds gave $-$0.074 alone and $-$0.504 with the MEI (6.8 times; 100\\%), and suppressive surrounds beyond sRF\\textsubscript{low} gave $-$0.055 and $-$0.337 (6.2 times; 98\\%).",
+  "letter": "6.8"
+ },
+ "methods.alone.sup_whole.larger_pct": {
+  "sentence": "Whole suppressive surrounds gave $-$0.074 alone and $-$0.504 with the MEI (6.8 times; 100\\%), and suppressive surrounds beyond sRF\\textsubscript{low} gave $-$0.055 and $-$0.337 (6.2 times; 98\\%).",
+  "letter": "100"
+ },
+ "methods.alone.sup_whole.with_mei": {
+  "sentence": "Whole suppressive surrounds gave $-$0.074 alone and $-$0.504 with the MEI (6.8 times; 100\\%), and suppressive surrounds beyond sRF\\textsubscript{low} gave $-$0.055 and $-$0.337 (6.2 times; 98\\%).",
+  "letter": "$-$0.504"
+ },
+ "methods.data.input_h": {
+  "sentence": "The model input is 36 $\\times$ 64 pixels, at 1.94\\textdegree{} per pixel.",
+  "letter": "36"
+ },
+ "methods.data.input_w": {
+  "sentence": "The model input is 36 $\\times$ 64 pixels, at 1.94\\textdegree{} per pixel.",
+  "letter": "64"
+ },
+ "methods.data.monitor_deg": {
+  "sentence": "Visual angles were computed as the fraction of the monitor width times 124\\textdegree{}.",
+  "letter": "124"
+ },
+ "methods.evaluators.n_passed": {
+  "sentence": "All 9 evaluators passed.",
+  "letter": "9"
+ },
+ "methods.gratings.centre_nopeak.iso": {
+  "sentence": "This stimulus suppressed neurons with a peak ($-$6.7\\%; 25\\% facilitated) and facilitated neurons without one (+6.1\\%; 82\\%), against +21.9\\% and +27.4\\% for the optimized surrounds.",
+  "letter": "+6.1"
+ },
+ "methods.gratings.centre_nopeak.iso_share": {
+  "sentence": "This stimulus suppressed neurons with a peak ($-$6.7\\%; 25\\% facilitated) and facilitated neurons without one (+6.1\\%; 82\\%), against +21.9\\% and +27.4\\% for the optimized surrounds.",
+  "letter": "82"
+ },
+ "methods.gratings.centre_peak.iso": {
+  "sentence": "This stimulus suppressed neurons with a peak ($-$6.7\\%; 25\\% facilitated) and facilitated neurons without one (+6.1\\%; 82\\%), against +21.9\\% and +27.4\\% for the optimized surrounds.",
+  "letter": "$-$6.7"
+ },
+ "methods.gratings.centre_peak.iso_share": {
+  "sentence": "This stimulus suppressed neurons with a peak ($-$6.7\\%; 25\\% facilitated) and facilitated neurons without one (+6.1\\%; 82\\%), against +21.9\\% and +27.4\\% for the optimized surrounds.",
+  "letter": "25"
+ },
+ "methods.gratings.n_phases_ortho": {
+  "sentence": "Ortho gratings were averaged over 4 phases.",
+  "letter": "4"
+ },
+ "methods.gratings.nopeak.iso": {
+  "sentence": "In neurons without a peak (n = 471), they were +27.4\\%, +7.7\\% (84\\%) and $-$1.0\\%.",
+  "letter": "+7.7"
+ },
+ "methods.gratings.nopeak.iso_share": {
+  "sentence": "In neurons without a peak (n = 471), they were +27.4\\%, +7.7\\% (84\\%) and $-$1.0\\%.",
+  "letter": "84"
+ },
+ "methods.gratings.nopeak.n": {
+  "sentence": "In neurons without a peak (n = 471), they were +27.4\\%, +7.7\\% (84\\%) and $-$1.0\\%.",
+  "letter": "471"
+ },
+ "methods.gratings.nopeak.optimized": {
+  "sentence": "In neurons without a peak (n = 471), they were +27.4\\%, +7.7\\% (84\\%) and $-$1.0\\%.",
+  "letter": "+27.4"
+ },
+ "methods.gratings.nopeak.ortho": {
+  "sentence": "In neurons without a peak (n = 471), they were +27.4\\%, +7.7\\% (84\\%) and $-$1.0\\%.",
+  "letter": "$-$1.0"
+ },
+ "methods.gratings.peak.iso": {
+  "sentence": "In neurons with a peak (n = 858), the medians were +21.9\\% for the optimized surround, $-$2.2\\% for the iso grating (41\\% of neurons facilitated) and $-$6.6\\% for the ortho grating.",
+  "letter": "$-$2.2"
+ },
+ "methods.gratings.peak.iso_share": {
+  "sentence": "In neurons with a peak (n = 858), the medians were +21.9\\% for the optimized surround, $-$2.2\\% for the iso grating (41\\% of neurons facilitated) and $-$6.6\\% for the ortho grating.",
+  "letter": "41"
+ },
+ "methods.gratings.peak.n": {
+  "sentence": "In neurons with a peak (n = 858), the medians were +21.9\\% for the optimized surround, $-$2.2\\% for the iso grating (41\\% of neurons facilitated) and $-$6.6\\% for the ortho grating.",
+  "letter": "858"
+ },
+ "methods.gratings.peak.optimized": {
+  "sentence": "In neurons with a peak (n = 858), the medians were +21.9\\% for the optimized surround, $-$2.2\\% for the iso grating (41\\% of neurons facilitated) and $-$6.6\\% for the ortho grating.",
+  "letter": "+21.9"
+ },
+ "methods.gratings.peak.ortho": {
+  "sentence": "In neurons with a peak (n = 858), the medians were +21.9\\% for the optimized surround, $-$2.2\\% for the iso grating (41\\% of neurons facilitated) and $-$6.6\\% for the ortho grating.",
+  "letter": "$-$6.6"
+ },
+ "methods.invivo.crop_fac_cropped": {
+  "sentence": "The cropped surround gave +19.1\\% (whole against cropped, p = 1.9 $\\times$ 10\\textsuperscript{-4}) and $-$35.8\\% (p = 2.5 $\\times$ 10\\textsuperscript{-6}).",
+  "letter": "+19.1"
+ },
+ "methods.invivo.crop_fac_drop": {
+  "sentence": "The median reduction per neuron was 14.4 and 15.1 percentage points.",
+  "letter": "14.4"
+ },
+ "methods.invivo.crop_fac_p": {
+  "sentence": "The cropped surround gave +19.1\\% (whole against cropped, p = 1.9 $\\times$ 10\\textsuperscript{-4}) and $-$35.8\\% (p = 2.5 $\\times$ 10\\textsuperscript{-6}).",
+  "letter": "1.9 $\\times$ 10\\textsuperscript{-4}"
+ },
+ "methods.invivo.crop_mice_fac": {
+  "sentence": "Of the included neurons, 169 with a facilitatory surround (4 mice) and 96 with a suppressive surround (2 mice) were from the experiments with cropped surrounds (median MEI 24.6\\textdegree{}, sRF\\textsubscript{low}",
+  "letter": "4"
+ },
+ "methods.invivo.crop_mice_sup": {
+  "sentence": "Of the included neurons, 169 with a facilitatory surround (4 mice) and 96 with a suppressive surround (2 mice) were from the experiments with cropped surrounds (median MEI 24.6\\textdegree{}, sRF\\textsubscript{low} 21.0\\textdegree{}; 86\\% with SI $\\geq$ 0.05).",
+  "letter": "2"
+ },
+ "methods.invivo.crop_n_fac": {
+  "sentence": "Of the included neurons, 169 with a facilitatory surround (4 mice) and 96 with a suppressive surround (2 mice) were from the experiments with cropped surrounds (median MEI 24.6\\textdegree{},",
+  "letter": "169"
+ },
+ "methods.invivo.crop_n_sup": {
+  "sentence": "Of the included neurons, 169 with a facilitatory surround (4 mice) and 96 with a suppressive surround (2 mice) were from the experiments with cropped surrounds (median MEI 24.6\\textdegree{}, sRF\\textsubscript{low} 21.0\\textdegree{}; 86\\% with",
+  "letter": "96"
+ },
+ "methods.invivo.crop_sup_cropped": {
+  "sentence": "The cropped surround gave +19.1\\% (whole against cropped, p = 1.9 $\\times$ 10\\textsuperscript{-4}) and $-$35.8\\% (p = 2.5 $\\times$ 10\\textsuperscript{-6}).",
+  "letter": "$-$35.8"
+ },
+ "methods.invivo.crop_sup_drop": {
+  "sentence": "The median reduction per neuron was 14.4 and 15.1 percentage points.",
+  "letter": "15.1"
+ },
+ "methods.invivo.crop_sup_p": {
+  "sentence": "The cropped surround gave +19.1\\% (whole against cropped, p = 1.9 $\\times$ 10\\textsuperscript{-4}) and $-$35.8\\% (p = 2.5 $\\times$ 10\\textsuperscript{-6}).",
+  "letter": "2.5 $\\times$ 10\\textsuperscript{-6}"
+ },
+ "methods.invivo.fac_all": {
+  "sentence": "In all neurons with an sRF\\textsubscript{low}, they were +41.1\\% and $-$56.5\\%.",
+  "letter": "+41.1"
+ },
+ "methods.invivo.fac_big": {
+  "sentence": "With the whole surround, facilitation was +37.0\\% (p = 8.3 $\\times$ 10\\textsuperscript{-17}) and suppression $-$52.4\\% (p = 1.3 $\\times$ 10\\textsuperscript{-27}).",
+  "letter": "+37.0"
+ },
+ "methods.invivo.fac_big_p": {
+  "sentence": "With the whole surround, facilitation was +37.0\\% (p = 8.3 $\\times$ 10\\textsuperscript{-17}) and suppression $-$52.4\\% (p = 1.3 $\\times$ 10\\textsuperscript{-27}).",
+  "letter": "8.3 $\\times$ 10\\textsuperscript{-17}"
+ },
+ "methods.invivo.far1_thr": {
+  "sentence": "The second were neurons with at most 1\\% of the removed energy inside the sRF\\textsubscript{low} disk, whatever the size of their MEI: +31.2\\% and +14.8\\% (n = 190 in 3 mice; p = 2.8 $\\times$",
+  "letter": "1"
+ },
+ "methods.invivo.inside_thr": {
+  "sentence": "The first were neurons with at most 5\\% of the whole surround's contrast energy inside the sRF\\textsubscript{low} disk: +36.6\\% (whole) and +21.5\\% (cropped; n = 88), and $-$54.3\\% and $-$36.9\\% (n = 90).",
+  "letter": "5"
+ },
+ "methods.invivo.insilico_drop": {
+  "sentence": "Cropping their facilitatory surrounds in the same way reduced facilitation on the evaluator by 3.6 percentage points, so in vivo, the far surround contributed more than the models predict.",
+  "letter": "3.6"
+ },
+ "methods.invivo.n_fac_srf": {
+  "sentence": "This gave an sRF\\textsubscript{low} for 1,302 neurons with a facilitatory surround and 857 with a suppressive surround; the neurons of mouse 26728 have none.",
+  "letter": "1,302"
+ },
+ "methods.invivo.n_sup_srf": {
+  "sentence": "This gave an sRF\\textsubscript{low} for 1,302 neurons with a facilitatory surround and 857 with a suppressive surround; the neurons of mouse 26728 have none.",
+  "letter": "857"
+ },
+ "methods.invivo.sup_all": {
+  "sentence": "In all neurons with an sRF\\textsubscript{low}, they were +41.1\\% and $-$56.5\\%.",
+  "letter": "$-$56.5"
+ },
+ "methods.invivo.sup_big": {
+  "sentence": "With the whole surround, facilitation was +37.0\\% (p = 8.3 $\\times$ 10\\textsuperscript{-17}) and suppression $-$52.4\\% (p = 1.3 $\\times$ 10\\textsuperscript{-27}).",
+  "letter": "$-$52.4"
+ },
+ "methods.invivo.sup_big_p": {
+  "sentence": "With the whole surround, facilitation was +37.0\\% (p = 8.3 $\\times$ 10\\textsuperscript{-17}) and suppression $-$52.4\\% (p = 1.3 $\\times$ 10\\textsuperscript{-27}).",
+  "letter": "1.3 $\\times$ 10\\textsuperscript{-27}"
+ },
+ "methods.macaque.a_candidates": {
+  "sentence": "The example neurons in Fig.~S1a were chosen by eye among the 43 neurons that met four conditions: sRF\\textsubscript{high} within 10\\% of the MEI, sRF\\textsubscript{low} at least sRF\\textsubscript{high}, a preferred grating within",
+  "letter": "43"
+ },
+ "methods.macaque.a_ori": {
+  "sentence": "43 neurons that met four conditions: sRF\\textsubscript{high} within 10\\% of the MEI, sRF\\textsubscript{low} at least sRF\\textsubscript{high}, a preferred grating within 15\\textdegree{} of the MEI's orientation, and a facilitatory surround that, whole and re-optimized, facilitated by more than 5\\% on the second model.",
+  "letter": "15"
+ },
+ "methods.macaque.a_tol": {
+  "sentence": "The example neurons in Fig.~S1a were chosen by eye among the 43 neurons that met four conditions: sRF\\textsubscript{high} within 10\\% of the MEI, sRF\\textsubscript{low} at least sRF\\textsubscript{high}, a preferred grating within 15\\textdegree{} of the MEI's orientation, and a facilitatory surround",
+  "letter": "10"
+ },
+ "methods.macaque.gabor_own_response_n003": {
+  "sentence": "It facilitated the Gabor neuron by +30\\%, +10\\% and +18\\%.",
+  "letter": "+30"
+ },
+ "methods.macaque.gabor_own_response_n089": {
+  "sentence": "It facilitated the Gabor neuron by +30\\%, +10\\% and +18\\%.",
+  "letter": "+18"
+ },
+ "methods.macaque.gabor_own_response_n185": {
+  "sentence": "It facilitated the Gabor neuron by +30\\%, +10\\% and +18\\%.",
+  "letter": "+10"
+ },
+ "methods.macaque.mei_contrast": {
+  "sentence": "in an MEI-sized disk on the RF center (spatial frequencies of 0.37--5.9 cycles per degree) and presented at its best phase, at 100\\% contrast and at the MEI's contrast (14.6\\% Michelson).",
+  "letter": "14.6"
+ },
+ "methods.macaque.sf_hi": {
+  "sentence": "The preferred grating was screened at 100\\% contrast in an MEI-sized disk on the RF center (spatial frequencies of 0.37--5.9 cycles per degree) and presented at its best phase, at 100\\% contrast and at the MEI's contrast (14.6\\% Michelson).",
+  "letter": "5.9"
+ },
+ "methods.macaque.sf_lo": {
+  "sentence": "The preferred grating was screened at 100\\% contrast in an MEI-sized disk on the RF center (spatial frequencies of 0.37--5.9 cycles per degree) and presented at its best phase, at 100\\% contrast and at the MEI's contrast (14.6\\% Michelson).",
+  "letter": "0.37"
+ },
+ "methods.macaque.size_fac": {
+  "sentence": "Median sizes were 0.60\\textdegree{} (model MRF), 0.75\\textdegree{} (MEI, Fu et al.'s mask), 0.78\\textdegree{} (sRF\\textsubscript{high}), 1.01\\textdegree{} (sRF\\textsubscript{low}), 1.52\\textdegree{} (MEI with its facilitatory surround) and 1.65\\textdegree{} (MEI with its suppressive surround).",
+  "letter": "1.52"
+ },
+ "methods.macaque.size_lo": {
+  "sentence": "Median sizes were 0.60\\textdegree{} (model MRF), 0.75\\textdegree{} (MEI, Fu et al.'s mask), 0.78\\textdegree{} (sRF\\textsubscript{high}), 1.01\\textdegree{} (sRF\\textsubscript{low}), 1.52\\textdegree{} (MEI with its facilitatory surround) and 1.65\\textdegree{} (MEI with its suppressive surround).",
+  "letter": "1.01"
+ },
+ "methods.macaque.size_mei": {
+  "sentence": "Median sizes were 0.60\\textdegree{} (model MRF), 0.75\\textdegree{} (MEI, Fu et al.'s mask), 0.78\\textdegree{} (sRF\\textsubscript{high}), 1.01\\textdegree{} (sRF\\textsubscript{low}), 1.52\\textdegree{} (MEI with its facilitatory surround) and 1.65\\textdegree{} (MEI with its suppressive surround).",
+  "letter": "0.75"
+ },
+ "methods.macaque.size_mrf": {
+  "sentence": "Median sizes were 0.60\\textdegree{} (model MRF), 0.75\\textdegree{} (MEI, Fu et al.'s mask), 0.78\\textdegree{} (sRF\\textsubscript{high}), 1.01\\textdegree{} (sRF\\textsubscript{low}), 1.52\\textdegree{} (MEI with its facilitatory surround) and 1.65\\textdegree{} (MEI with its suppressive surround).",
+  "letter": "0.60"
+ },
+ "methods.macaque.slope_rate": {
+  "sentence": "The slope criterion was 5\\% of the range per degree, which places the summation field of simulated Model A and B neurons on the macaque grid at about 3$\\sigma$, as 0.1\\% per degree does in the",
+  "letter": "5"
+ },
+ "methods.mei.chord_fu_fac": {
+  "sentence": "The longest chords are close to the means across all neurons in Fu et al.\\ (31.3\\textdegree{}, 51.4\\textdegree{} and 46.1\\textdegree{}).",
+  "letter": "51.4"
+ },
+ "methods.mei.chord_fu_mei": {
+  "sentence": "The longest chords are close to the means across all neurons in Fu et al.\\ (31.3\\textdegree{}, 51.4\\textdegree{} and 46.1\\textdegree{}).",
+  "letter": "31.3"
+ },
+ "methods.mei.chord_fu_sup": {
+  "sentence": "The longest chords are close to the means across all neurons in Fu et al.\\ (31.3\\textdegree{}, 51.4\\textdegree{} and 46.1\\textdegree{}).",
+  "letter": "46.1"
+ },
+ "methods.mei.size_threshold": {
+  "sentence": "The size of the MEI is the equal-area diameter of its mask, the diameter of a circle with the same area as the mask region above 0.5.",
+  "letter": "0.5"
+ },
+ "methods.models.core_channels": {
+  "sentence": "Each model is an ensemble of four networks, each with a three-layer convolutional core of 32 channels shared by the neurons of the scan, a readout per neuron, a shifter and a behavioral modulator.",
+  "letter": "32"
+ },
+ "methods.models.core_layers": {
+  "sentence": "Each model is an ensemble of four networks, each with a three-layer convolutional core of 32 channels shared by the neurons of the scan, a readout per neuron, a shifter and a behavioral modulator.",
+  "letter": "three"
+ },
+ "methods.models.n_drawn": {
+  "sentence": "reliability and by the model's test correlation with the repeat-averaged response, kept the top 75\\% by the mean of the two ranks, and drew 150 of them at random (1,350 neurons in total).",
+  "letter": "1,350"
+ },
+ "methods.models.n_excluded_size_tuning": {
+  "sentence": "We excluded 14 neurons whose model sparse-noise map could not be fit by a two-dimensional Gaussian and 6 whose size tuning at the MEI's contrast never rose, leaving 1,330 in silico neurons.",
+  "letter": "6"
+ },
+ "methods.models.n_left": {
+  "sentence": "We excluded 14 neurons whose model sparse-noise map could not be fit by a two-dimensional Gaussian and 6 whose size tuning at the MEI's contrast never rose, leaving 1,330 in silico neurons.",
+  "letter": "1,330"
+ },
+ "methods.models.n_per_scan": {
+  "sentence": "their leave-one-out response reliability and by the model's test correlation with the repeat-averaged response, kept the top 75\\% by the mean of the two ranks, and drew 150 of them at random (1,350 neurons in total).",
+  "letter": "150"
+ },
+ "methods.models.perf_n": {
+  "sentence": "We excluded 14 neurons whose model sparse-noise map could not be fit by a two-dimensional Gaussian and 6 whose size tuning at the MEI's contrast never rose, leaving 1,330 in silico neurons.",
+  "letter": "1,330"
+ },
+ "methods.models.replication_no_peak_max_deg": {
+  "sentence": "In neurons without a peak, every median was reproduced within 1.5 percentage points or 1\\textdegree{}.",
+  "letter": "1"
+ },
+ "methods.models.replication_no_peak_max_pct": {
+  "sentence": "In neurons without a peak, every median was reproduced within 1.5 percentage points or 1\\textdegree{}.",
+  "letter": "1.5"
+ },
+ "methods.models.replication_per_scan": {
+  "sentence": "To check that the results do not depend on the random draw, we drew a second sample of 150 neurons per scan from the same pool, excluding the first (1,326 neurons).",
+  "letter": "150"
+ },
+ "methods.mrf.smoothing": {
+  "sentence": "The resulting map was smoothed (Gaussian, 0.5 grid steps) and upsampled to 59 $\\times$ 59 points (cubic).",
+  "letter": "0.5"
+ },
+ "methods.mrf.threshold_pct": {
+  "sentence": "\\head{Published receptive-field and summation-field sizes (Table~1).} RF-map sizes were converted to the diameter of the region above 25\\% of the peak of an equivalent Gaussian ($d_{25} = 3.33\\,\\sigma$), matching our MRF definition.",
+  "letter": "25"
+ },
+ "methods.natural.grating_iso": {
+  "sentence": "Gratings gave $-$6.5\\% (iso) and $-$7.2\\% (ortho).",
+  "letter": "$-$6.5"
+ },
+ "methods.natural.grating_ortho": {
+  "sentence": "Gratings gave $-$6.5\\% (iso) and $-$7.2\\% (ortho).",
+  "letter": "$-$7.2"
+ },
+ "methods.natural.n_images_avg": {
+  "sentence": "correlation between the population responses to each composite and to the MEI with the re-optimized facilitatory or suppressive surround, and averaged it over the 20 images.",
+  "letter": "20"
+ },
+ "methods.natural.n_scrambles": {
+  "sentence": "For phase scrambling, the amplitude spectrum of each whole image was kept and its phases were replaced by those of white noise (3 versions per image).",
+  "letter": "3"
+ },
+ "methods.natural.surround_sd": {
+  "sentence": "it was compared (95\\% of the contrast energy of the MEI with the re-optimized surround, outside the sRF\\textsubscript{low} disk) and scaled to that surround's SD of 0.1.",
+  "letter": "0.1"
+ },
+ "methods.null.cpd_hi": {
+  "sentence": "Filter parameters were drawn uniformly: envelope SD $\\sigma$ of 5.8--9.7\\textdegree{}, spatial frequency of 0.4--0.6 cycles per $\\sigma$ (0.04--0.10 cycles per degree), orientation, phase, and a center within $\\pm$7.8\\textdegree{} horizontally and $\\pm$5.8\\textdegree{} vertically of the image center.",
+  "letter": "0.10"
+ },
+ "methods.null.cpd_lo": {
+  "sentence": "Filter parameters were drawn uniformly: envelope SD $\\sigma$ of 5.8--9.7\\textdegree{}, spatial frequency of 0.4--0.6 cycles per $\\sigma$ (0.04--0.10 cycles per degree), orientation, phase, and a center within $\\pm$7.8\\textdegree{} horizontally and $\\pm$5.8\\textdegree{} vertically of the image center.",
+  "letter": "0.04"
+ },
+ "methods.null.cyc_per_sigma_hi": {
+  "sentence": "Filter parameters were drawn uniformly: envelope SD $\\sigma$ of 5.8--9.7\\textdegree{}, spatial frequency of 0.4--0.6 cycles per $\\sigma$ (0.04--0.10 cycles per degree), orientation, phase, and a center within $\\pm$7.8\\textdegree{} horizontally and $\\pm$5.8\\textdegree{} vertically of",
+  "letter": "0.6"
+ },
+ "methods.null.cyc_per_sigma_lo": {
+  "sentence": "Filter parameters were drawn uniformly: envelope SD $\\sigma$ of 5.8--9.7\\textdegree{}, spatial frequency of 0.4--0.6 cycles per $\\sigma$ (0.04--0.10 cycles per degree), orientation, phase, and a center within $\\pm$7.8\\textdegree{} horizontally and $\\pm$5.8\\textdegree{} vertically",
+  "letter": "0.4"
+ },
+ "methods.null.sigma_hi": {
+  "sentence": "Filter parameters were drawn uniformly: envelope SD $\\sigma$ of 5.8--9.7\\textdegree{}, spatial frequency of 0.4--0.6 cycles per $\\sigma$ (0.04--0.10 cycles per degree), orientation, phase, and a center within $\\pm$7.8\\textdegree{}",
+  "letter": "9.7"
+ },
+ "methods.null.sigma_lo": {
+  "sentence": "Filter parameters were drawn uniformly: envelope SD $\\sigma$ of 5.8--9.7\\textdegree{}, spatial frequency of 0.4--0.6 cycles per $\\sigma$ (0.04--0.10 cycles per degree), orientation, phase, and a center within $\\pm$7.8\\textdegree{}",
+  "letter": "5.8"
+ },
+ "methods.patchy.field_sigma": {
+  "sentence": "Their MRF lay at 2.2$\\sigma$ (radius) and their sRF\\textsubscript{low} at 4.0$\\sigma$.",
+  "letter": "4.0"
+ },
+ "methods.patchy.mrf_sigma": {
+  "sentence": "Their MRF lay at 2.2$\\sigma$ (radius) and their sRF\\textsubscript{low} at 4.0$\\sigma$.",
+  "letter": "2.2"
+ },
+ "methods.patchy.n": {
+  "sentence": "Across the 150 simulated neurons, the optimized surrounds facilitated by +30.8\\% (median; 95\\% CI 30.1--31.4), by +9.2\\% (8.6--9.8) beyond 3$\\sigma$ and by +2.7\\% (2.3--3.1) beyond",
+  "letter": "150"
+ },
+ "methods.patchy.recorded_beyond": {
+  "sentence": "The same was done for the in silico neuron in Fig.~1k, left (labeled In silico neuron), in which +1.8\\% of +19.9\\% facilitation remained beyond sRF\\textsubscript{low}; in the simulated neuron of Fig.~1k, right, +1.6\\% of +34.9\\% remained.",
+  "letter": "+1.8"
+ },
+ "methods.patchy.recorded_whole": {
+  "sentence": "The same was done for the in silico neuron in Fig.~1k, left (labeled In silico neuron), in which +1.8\\% of +19.9\\% facilitation remained beyond sRF\\textsubscript{low}; in the simulated neuron of Fig.~1k, right, +1.6\\% of +34.9\\% remained.",
+  "letter": "+19.9"
+ },
+ "methods.patchy.three_sigma": {
+  "sentence": "The region was a disk of radius 3$\\sigma$ on the Gabor center or a disk of diameter sRF\\textsubscript{low} on the RF center.",
+  "letter": "3"
+ },
+ "methods.reopt.nopeak.fac": {
+  "sentence": "In neurons without a peak (n = 471), they gave +8.7\\% against +27.4\\% (96\\% facilitated) and $-$13.6\\% against $-$31.9\\%.",
+  "letter": "+8.7"
+ },
+ "methods.reopt.nopeak.fac_fu": {
+  "sentence": "In neurons without a peak (n = 471), they gave +8.7\\% against +27.4\\% (96\\% facilitated) and $-$13.6\\% against $-$31.9\\%.",
+  "letter": "+27.4"
+ },
+ "methods.reopt.nopeak.fac_share": {
+  "sentence": "In neurons without a peak (n = 471), they gave +8.7\\% against +27.4\\% (96\\% facilitated) and $-$13.6\\% against $-$31.9\\%.",
+  "letter": "96"
+ },
+ "methods.reopt.nopeak.n": {
+  "sentence": "In neurons without a peak (n = 471), they gave +8.7\\% against +27.4\\% (96\\% facilitated) and $-$13.6\\% against $-$31.9\\%.",
+  "letter": "471"
+ },
+ "methods.reopt.nopeak.sup": {
+  "sentence": "In neurons without a peak (n = 471), they gave +8.7\\% against +27.4\\% (96\\% facilitated) and $-$13.6\\% against $-$31.9\\%.",
+  "letter": "$-$13.6"
+ },
+ "methods.reopt.nopeak.sup_fu": {
+  "sentence": "In neurons without a peak (n = 471), they gave +8.7\\% against +27.4\\% (96\\% facilitated) and $-$13.6\\% against $-$31.9\\%.",
+  "letter": "$-$31.9"
+ },
+ "methods.reopt.peak.fac": {
+  "sentence": "In neurons with a peak (n = 858), the re-optimized facilitatory surrounds gave +13.6\\% (95\\% CI 12.7--14.6; 97\\% of neurons facilitated) against +21.9\\% for the surrounds of Fu et al., and the re-optimized suppressive surrounds $-$39.8\\% against",
+  "letter": "+13.6"
+ },
+ "methods.reopt.peak.fac_ci_hi": {
+  "sentence": "In neurons with a peak (n = 858), the re-optimized facilitatory surrounds gave +13.6\\% (95\\% CI 12.7--14.6; 97\\% of neurons facilitated) against +21.9\\% for the surrounds of Fu et al., and the re-optimized suppressive surrounds $-$39.8\\% against $-$42.6\\%.",
+  "letter": "14.6"
+ },
+ "methods.reopt.peak.fac_ci_lo": {
+  "sentence": "In neurons with a peak (n = 858), the re-optimized facilitatory surrounds gave +13.6\\% (95\\% CI 12.7--14.6; 97\\% of neurons facilitated) against +21.9\\% for the surrounds of Fu et al., and the re-optimized suppressive surrounds $-$39.8\\% against $-$42.6\\%.",
+  "letter": "12.7"
+ },
+ "methods.reopt.peak.fac_fu": {
+  "sentence": "In neurons with a peak (n = 858), the re-optimized facilitatory surrounds gave +13.6\\% (95\\% CI 12.7--14.6; 97\\% of neurons facilitated) against +21.9\\% for the surrounds of Fu et al., and the re-optimized suppressive surrounds $-$39.8\\% against $-$42.6\\%.",
+  "letter": "+21.9"
+ },
+ "methods.reopt.peak.fac_share": {
+  "sentence": "In neurons with a peak (n = 858), the re-optimized facilitatory surrounds gave +13.6\\% (95\\% CI 12.7--14.6; 97\\% of neurons facilitated) against +21.9\\% for the surrounds of Fu et al., and the re-optimized suppressive surrounds $-$39.8\\% against $-$42.6\\%.",
+  "letter": "97"
+ },
+ "methods.reopt.peak.n": {
+  "sentence": "In neurons with a peak (n = 858), the re-optimized facilitatory surrounds gave +13.6\\% (95\\% CI 12.7--14.6; 97\\% of neurons facilitated) against +21.9\\% for the surrounds of Fu et al., and the",
+  "letter": "858"
+ },
+ "methods.reopt.peak.sup": {
+  "sentence": "surrounds gave +13.6\\% (95\\% CI 12.7--14.6; 97\\% of neurons facilitated) against +21.9\\% for the surrounds of Fu et al., and the re-optimized suppressive surrounds $-$39.8\\% against $-$42.6\\%.",
+  "letter": "$-$39.8"
+ },
+ "methods.reopt.peak.sup_fu": {
+  "sentence": "+13.6\\% (95\\% CI 12.7--14.6; 97\\% of neurons facilitated) against +21.9\\% for the surrounds of Fu et al., and the re-optimized suppressive surrounds $-$39.8\\% against $-$42.6\\%.",
+  "letter": "$-$42.6"
+ },
+ "methods.srf_models.mei_nopeak": {
+  "sentence": "(sRF\\textsubscript{high}), 26.2\\textdegree{} (sRF\\textsubscript{low}) and 25.7\\textdegree{} (MEI) in neurons with a peak, and 35.8\\textdegree{}, 38.1\\textdegree{} and 27.8\\textdegree{} in neurons without one. sRF\\textsubscript{low} exceeded sRF\\textsubscript{high} only modestly, as in awake mice at about 10\\% contrast\\citeM{Murgas2020};",
+  "letter": "27.8"
+ },
+ "methods.srf_models.mei_peak": {
+  "sentence": "Median sizes were 22.7\\textdegree{} (sRF\\textsubscript{high}), 26.2\\textdegree{} (sRF\\textsubscript{low}) and 25.7\\textdegree{} (MEI) in neurons with a peak, and 35.8\\textdegree{}, 38.1\\textdegree{} and 27.8\\textdegree{} in neurons without one. sRF\\textsubscript{low} exceeded",
+  "letter": "25.7"
+ },
+ "methods.srf_models.n_si_undefined_of": {
+  "sentence": "One of the 1,330 neurons belongs to neither group: its SI is not defined, because its response to the preferred grating at 100\\% contrast never exceeded its response to gray.",
+  "letter": "1,330"
+ },
+ "methods.srf_models.size_contrast": {
+  "sentence": "For size tuning, the preferred grating was presented at its best phase in hard-edged disks of 0--70\\textdegree{} diameter in 41 steps, at 100\\% Michelson contrast (sRF\\textsubscript{high}) and at the MEI's contrast (sRF\\textsubscript{low}).",
+  "letter": "100"
+ },
+ "methods.srf_models.srf_high_nopeak": {
+  "sentence": "Median sizes were 22.7\\textdegree{} (sRF\\textsubscript{high}), 26.2\\textdegree{} (sRF\\textsubscript{low}) and 25.7\\textdegree{} (MEI) in neurons with a peak, and 35.8\\textdegree{}, 38.1\\textdegree{} and 27.8\\textdegree{} in neurons without one. sRF\\textsubscript{low} exceeded sRF\\textsubscript{high} only modestly, as in awake mice at",
+  "letter": "35.8"
+ },
+ "methods.srf_models.srf_high_peak": {
+  "sentence": "Median sizes were 22.7\\textdegree{} (sRF\\textsubscript{high}), 26.2\\textdegree{} (sRF\\textsubscript{low}) and 25.7\\textdegree{} (MEI) in neurons with a peak, and 35.8\\textdegree{},",
+  "letter": "22.7"
+ },
+ "methods.srf_models.srf_low_nopeak": {
+  "sentence": "were 22.7\\textdegree{} (sRF\\textsubscript{high}), 26.2\\textdegree{} (sRF\\textsubscript{low}) and 25.7\\textdegree{} (MEI) in neurons with a peak, and 35.8\\textdegree{}, 38.1\\textdegree{} and 27.8\\textdegree{} in neurons without one. sRF\\textsubscript{low} exceeded sRF\\textsubscript{high} only modestly, as in awake mice at about 10\\%",
+  "letter": "38.1"
+ },
+ "methods.srf_models.srf_low_peak": {
+  "sentence": "Median sizes were 22.7\\textdegree{} (sRF\\textsubscript{high}), 26.2\\textdegree{} (sRF\\textsubscript{low}) and 25.7\\textdegree{} (MEI) in neurons with a peak, and 35.8\\textdegree{}, 38.1\\textdegree{} and 27.8\\textdegree{} in neurons",
+  "letter": "26.2"
+ },
+ "methods.srf_vivo.disk_max": {
+  "sentence": "\\head{Summation fields in vivo (Fig.~1b, c).} In the independent dataset, the stimuli were disks of drifting orientation-filtered noise (diameters of 10--70\\textdegree{} in 10\\textdegree{} steps; 8 directions; 100 trials per size and direction; 100\\% Michelson contrast).",
+  "letter": "70"
+ },
+ "methods.srf_vivo.disk_min": {
+  "sentence": "\\head{Summation fields in vivo (Fig.~1b, c).} In the independent dataset, the stimuli were disks of drifting orientation-filtered noise (diameters of 10--70\\textdegree{} in 10\\textdegree{} steps; 8 directions; 100 trials per size and direction; 100\\% Michelson contrast).",
+  "letter": "10"
+ },
+ "methods.srf_vivo.dot_size": {
+  "sentence": "The disks were shown back to back on one aperture center per scan and were interleaved with sparse noise (dots of 7.8\\textdegree{}), from which the MRF was measured as above.",
+  "letter": "7.8"
+ },
+ "methods.srf_vivo.model_centre_pct": {
+  "sentence": "The diameter of this disk was the one at which the response to the neuron's preferred grating reached 95\\% of its maximum.",
+  "letter": "95"
+ },
+ "methods.srf_vivo.model_disk_max": {
+  "sentence": "This static pattern was presented in disks of 0--70\\textdegree{}, and sRF\\textsubscript{high} was the disk with the largest response among 10, 20, \\ldots, 70\\textdegree{}, as in vivo (n = 1,324 neurons with finite",
+  "letter": "70"
+ },
+ "methods.twox.n": {
+  "sentence": "neurons on the measured curves and 19\\% on the fitted curves (SI of the fit within 0--70\\textdegree{}). sRF\\textsubscript{high} was at least twice the MRF in 77 of the 389 neurons (20\\%), and 49 of these had no size-tuning peak.",
+  "letter": "389"
+ },
+ "methods.twox.n_2x": {
+  "sentence": "of the neurons on the measured curves and 19\\% on the fitted curves (SI of the fit within 0--70\\textdegree{}). sRF\\textsubscript{high} was at least twice the MRF in 77 of the 389 neurons (20\\%), and 49 of these had no size-tuning peak.",
+  "letter": "77"
+ },
+ "methods.twox.n_2x_nopeak": {
+  "sentence": "curves and 19\\% on the fitted curves (SI of the fit within 0--70\\textdegree{}). sRF\\textsubscript{high} was at least twice the MRF in 77 of the 389 neurons (20\\%), and 49 of these had no size-tuning peak.",
+  "letter": "49"
+ },
+ "methods.twox.n_nopeak": {
+  "sentence": "Conversely, 49 of the 52 neurons without a peak had an sRF\\textsubscript{high} of at least twice the MRF (median, 3.3 times; in 45 of them, sRF\\textsubscript{high} was the largest disk).",
+  "letter": "52"
+ },
+ "methods.twox.nopeak_2x": {
+  "sentence": "Conversely, 49 of the 52 neurons without a peak had an sRF\\textsubscript{high} of at least twice the MRF (median, 3.3 times; in 45 of them, sRF\\textsubscript{high} was the largest",
+  "letter": "49"
+ },
+ "methods.twox.nopeak_fitted": {
+  "sentence": "SI as defined in the next section) made up 13\\% of the neurons on the measured curves and 19\\% on the fitted curves (SI of the fit within 0--70\\textdegree{}). sRF\\textsubscript{high} was at least twice the MRF in 77 of the 389 neurons (20\\%), and 49 of these",
+  "letter": "19"
+ },
+ "methods.twox.nopeak_largest_disk": {
+  "sentence": "Conversely, 49 of the 52 neurons without a peak had an sRF\\textsubscript{high} of at least twice the MRF (median, 3.3 times; in 45 of them, sRF\\textsubscript{high} was the largest disk).",
+  "letter": "45"
+ },
+ "methods.twox.nopeak_measured": {
+  "sentence": "SI as defined in the next section) made up 13\\% of the neurons on the measured curves and 19\\% on the fitted curves (SI of the fit within 0--70\\textdegree{}). sRF\\textsubscript{high} was at least twice the MRF in",
+  "letter": "13"
+ },
+ "methods.twox.nopeak_ratio": {
+  "sentence": "Conversely, 49 of the 52 neurons without a peak had an sRF\\textsubscript{high} of at least twice the MRF (median, 3.3 times; in 45 of them, sRF\\textsubscript{high} was the largest disk).",
+  "letter": "3.3"
+ },
+ "methods.twox.share": {
+  "sentence": "measured curves and 19\\% on the fitted curves (SI of the fit within 0--70\\textdegree{}). sRF\\textsubscript{high} was at least twice the MRF in 77 of the 389 neurons (20\\%), and 49 of these had no size-tuning peak.",
+  "letter": "20"
+ },
+ "main.natural.scrambled": {
+  "sentence": "unlike their phase-scrambled versions ($-$1\\%)",
+  "letter": "$-$1"
+ },
+ "main.natural.random": {
+  "not_printed": "not printed in the submitted letter; the sentence is the last printed wording"
+ },
+ "methods.mei.step_size_fu": {
+  "not_printed": "not printed in the submitted letter; the sentence is the last printed wording"
+ },
+ "main.lit.awake_macaque": {
+  "not_printed": "not printed in the submitted letter; the sentence is the last printed wording"
+ },
+ "methods.srf_models.n_si_undefined": {
+  "sentence": "One of the 1,330 neurons belongs to neither group: its SI is not defined",
+  "letter": "One"
+ },
+ "methods.macaque.size_hi": {
+  "sentence": "Median sizes were 0.60\\textdegree{} (model MRF), 0.75\\textdegree{} (MEI, Fu et al.'s mask), 0.78\\textdegree{} (sRF\\textsubscript{high}), 1.01\\textdegree{} (sRF\\textsubscript{low}), 1.52\\textdegree{} (MEI with its facilitatory surround) and 1.65\\textdegree{} (MEI with its suppressive surround).",
+  "letter": "0.78"
+ },
+ "methods.macaque.size_sup": {
+  "sentence": "Median sizes were 0.60\\textdegree{} (model MRF), 0.75\\textdegree{} (MEI, Fu et al.'s mask), 0.78\\textdegree{} (sRF\\textsubscript{high}), 1.01\\textdegree{} (sRF\\textsubscript{low}), 1.52\\textdegree{} (MEI with its facilitatory surround) and 1.65\\textdegree{} (MEI with its suppressive surround).",
+  "letter": "1.65"
  }
 }

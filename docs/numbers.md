@@ -1,7 +1,7 @@
 # Letter numbers (`numbers.py`)
 
 `src/fu2026_letter_reply/numbers.py` computes every number of the reply ("the letter" below) from the data release and compares it
-with the printed text (the letter's LaTeX source at its commit `b50d2f6`: `main.tex`, `figures/Figure1_legend.tex`,
+with the printed text (the letter's LaTeX source as submitted: `main.tex`, `figures/Figure1_legend.tex`,
 `figures/FigureS1_legend.tex`; the source is not part of this repository, so each entry carries the sentence it is printed in).
 `bash run/quickstart.sh` runs it; by hand:
 
@@ -44,17 +44,20 @@ figure computes (bootstrap CIs, natural-surround RSA and modulation medians, Wel
 noise, the Fig. 1d/f/k example neurons) come from `figure1.json`. In vivo closed-loop and size-tuning statistics are recomputed from
 the per-neuron tables of the release (`closed_loop.csv`, `invivo_size_tuning.csv`), not read from summary files.
 
-## State (letter at `b50d2f6`)
+## State (the submitted letter)
 
-777 entries: 521 results, 181 parameters, 75 literature (main 79, legend 91, methods 529, table1 78); 140 of them macaque. All 637
-checked entries match the printed number, and every sentence is found in the text. `regression/numbers_expected.json` holds the 521
-result values; `regression/check.py` compares a re-run with it.
+798 entries: 531 results, 189 parameters, 78 literature (main 82, legend 91, methods 547, table1 78); 144 of them macaque. All 649
+checked entries match the printed number, and every sentence is found in the submitted text. `regression/numbers_expected.json` holds
+the 531 result values; `regression/check.py` compares a re-run with it. Not covered: identifiers (scan and mouse ids, the Zenodo
+DOI), constants of formulas, and the lower bound 0 of ranges.
 
-The sentence and printed form of 89 entries are kept in `src/fu2026_letter_reply/letter_anchors.json` (applied in `numbers._add`) rather
-than at the call site: the letter was reworded after these entries were written. Three numbers are no longer printed in the letter and
+The sentence and printed form of 238 entries are kept in `src/fu2026_letter_reply/letter_anchors.json` (applied in `numbers._add`) rather
+than at the call site: the letter was reworded after these entries were written. Six numbers are not printed in the submitted letter and
 carry `not_printed` there (the text check skips them; the values are still computed and compared): `main.perf.evaluator_agreement`
-(r = 0.95; the Methods give the range per scan), `main.twox.share_nopeak` (64%; "Most of these neurons had no size-tuning peak") and
-`main.nopeak.iso` (+8%; the Fig. 1k legend and the Methods give the value). Italics (`{\em in vivo}`) are ignored by the text check.
+(r = 0.95; the Methods give the range per scan), `main.twox.share_nopeak` (64%; "Most of these neurons had no size-tuning peak"),
+`main.nopeak.iso` (+8%; the Fig. 1k legend and the Methods give the value), `main.natural.random` (-4%; the Methods give the value),
+`methods.mei.step_size_fu` (the step size stated in Fu et al.'s Methods) and `main.lit.awake_macaque` (0.6-1.0; the text gives the
+range across studies, 0.6-1.6). Italics (`{\em in vivo}`) are ignored by the text check.
 
 The Gabor-neuron numbers: the Gabor neuron's own-surround numbers (+30 / +10 / +18 %, 34 / 31 / 27 %) are read from the Gabor-as-centre run
 (`k_gabor_comparison_gaborcentre.json`, Fig. 1j shows Model A with its own surround), the others from the default (MEI-centre) run; both runs are
@@ -88,15 +91,15 @@ model" = the shipped twin.
 
 ### Values computed here (no file held them)
 
-1.50 ± 0.35 and 0.81 ± 0.98 (SD with ddof 1), 0.61 ± 0.12; r = 0.95 (median of the nine per-scan medians of
+1.50 ± 0.35 and 0.89 ± 1.00 (SD with ddof 1), 0.61 ± 0.12; r = 0.95 (median of the nine per-scan medians of
 `models/fu_seedsib/<scan>/validation.json`); 1,326 / 1,076 neurons, 10 / 8 experiments, 83 % and 86 % with SI ≥ 0.05
 (in vivo); 472 → 470 / 3.6 points (in silico far-only crop); the iso phase shifts (90°, 180°, 270°); the 14 + 6
 exclusions; the null-model reliability 0.42 (median of the target reliabilities in `ground_truth.npz`; the 1,330 analysed
 neurons have 0.40); "up to +3 %" (above); the 99 % of a 3σ disk (analytic 1 − e^−4.5). Notes:
 - `methods.models.n_excluded_size_tuning` (6): 4 have no field at the MEI's contrast, 2 have one but none at 100 %; the
   text says "at the MEI's contrast" for all 6.
-- `main.mrf.srf_high_over_mrf*` (0.81): depends on scan and unit order through one shared RNG in the original
-  extraction; a re-run gave 0.85 (reproducibility).
+- `main.mrf.srf_high_over_mrf*` (0.89): depends on scan and unit order through one shared random generator in the analysis; it is
+  reproduced with the same list of scans (`analysis/3_in_vivo/README.md`).
 
 ### Not checked
 

@@ -2,7 +2,7 @@
 
     uv run python -m fu2026_letter_reply.numbers [--main main.tex --legend Figure1_legend.tex FigureS1_legend.tex]
 
-Target text: the letter's LaTeX source at its commit b50d2f6: main.tex, figures/Figure1_legend.tex,
+Target text: the letter's LaTeX source as submitted (its commit 7b82bc1): main.tex, figures/Figure1_legend.tex,
 figures/FigureS1_legend.tex. Scope: the mouse numbers of the main text, of the Fig. 1 legend, of the Methods, and Table 1
 ("Mouse, this study" computed; the other rows as literature); macaque (``macaque()``): the Methods "Macaque model",
 the Fig. S1 legend (the Appendix), the Fig. 1j legend and the main-text Gabor fits.
@@ -40,7 +40,7 @@ from fu2026_letter_reply import release_nulls as RN
 from fu2026_letter_reply.release import mouse_neurons, table as release_table
 from fu2026_letter_reply.table import load_mouse
 
-LETTER = "Coen-Cagli-Letter-Reply b50d2f6"
+LETTER = "Coen-Cagli-Letter-Reply 7b82bc1 (submitted)"
 E = {}
 
 
@@ -88,7 +88,7 @@ def fround10(v):
 
 # ---- entries -------------------------------------------------------------------------------------------------------
 
-ANCHORS = json.loads((Path(__file__).parent / "letter_anchors.json").read_text())  # sentence / printed token in the letter's current text (b50d2f6); "not_printed" for numbers the letter no longer prints
+ANCHORS = json.loads((Path(__file__).parent / "letter_anchors.json").read_text())  # sentence / printed token in the submitted letter; "not_printed" for numbers the letter no longer prints
 
 
 def _add(key, kind, value, fmt, letter, source, sentence, note=None):
@@ -207,7 +207,7 @@ def sample(rows, F):
            "is undefined); the text says 'at the MEI's contrast' for all 6")
     R("methods.models.n_left", n, fint, "1,330", SRC_TABLE, "never rose, leaving 1,330 neurons")
     si = col(rows, "si")
-    R("methods.srf_models.n_si_undefined", int(np.isnan(si).sum()), fint, "1", SRC_TABLE + " (si None)",
+    R("methods.srf_models.n_si_undefined", int(np.isnan(si).sum()), lambda v: {1: "One"}.get(v, str(v)), "One", SRC_TABLE + " (si None)",
       "For one of the 1,330 neurons, SI is not defined")
     R("methods.srf_models.n_si_undefined_of", n, fint, "1,330", SRC_TABLE, "For one of the 1,330 neurons, SI is not defined")
 
@@ -334,6 +334,9 @@ def mrf(rows, F):
     R("legend.c.mrf_model", np.median(m), fx(0), "20", src, "The MRF is 17\\textdegree{} in vivo and 20\\textdegree{} on the model")
     R("legend.c.mei", np.median(col(mr, "mei")), fx(0), "25", src + " (MEI of the 531 with an in vivo MRF, as figure c)",
       "the MEI 25\\textdegree{}")
+    R("main.mrf.mei_rounded", np.median(col(mr, "mei")), fx(0), "25", src + " (MEI of the 531 with an in vivo MRF, as figure c)",
+      "and thus smaller than the MEI (25\\textdegree{}; medians;")
+    R("methods.srf_vivo.mrf_fu_mice", np.median(v), fx(1), "16.9", src, "(16.9\\textdegree{} in Fu et al.'s mice)")
     R("legend.b.mei_over_mrf", np.median(ratio), fx(1), "1.5", src, "The MEI is 1.5 times the MRF (531 neurons, 8 mice of Fu et al.)")
     R("legend.b.n_mei", len(ratio), fint, "531", src, "The MEI is 1.5 times the MRF (531 neurons, 8 mice of Fu et al.)")
     R("legend.b.n_mice_fu", mice({r["scan"] for r in mr}), fint, "8", src, "(531 neurons, 8 mice of Fu et al.)")
@@ -376,7 +379,7 @@ def matisse(F):
         v = [(k, r) for k in fast for r in mt["scans"][k]["units"].values() if sel(r, off)]
         mr = np.array([r["mrf"]["d25"] for _, r in v])
         pk = np.array([r["size"]["peak"] for _, r in v])
-        out[off] = dict(n=len(v), ratio=pk / mr, peak=pk, mice=mice({k for k, _ in v}))
+        out[off] = dict(n=len(v), ratio=pk / mr, peak=pk, mrf=mr, mice=mice({k for k, _ in v}))
     m10, m5 = out[10.0], out[5.0]
     sd = float(np.std(m10["ratio"], ddof=1))
     R("main.mrf.srf_high_over_mrf", np.median(m10["ratio"]), fx(1), "0.8", src, "was 0.8 times the MRF at the median")
@@ -384,11 +387,14 @@ def matisse(F):
     for key, sent in (("main.mrf", "In the 222 neurons whose MRF was centered on the stimulus, sRF\\textsubscript{high} / MRF was 0.81 $\\pm$ 0.98"),
                       ("methods.stats", "sRF\\textsubscript{high} / MRF, 0.81 $\\pm$ 0.98, n = 222)")):
         R(f"{key}.srf_high_over_mrf_median", np.median(m10["ratio"]), fx(2), "0.81", src, sent,
-          note="depends on scan and unit order through one shared RNG (cross-validated direction choice); a re-run gave 0.85")
+          note="depends on scan and unit order through one shared RNG (cross-validated direction choice)")
         R(f"{key}.srf_high_over_mrf_sd", sd, fx(2), "0.98", src + "; SD (ddof 1) computed here", sent)
         R(f"{key}.srf_high_n", m10["n"], fint, "222", src, sent)
     R("main.mrf.srf_high_vivo", np.median(m10["peak"]), fx(0), "20.1", src, "(20\\textdegree{} vs.\\ 20.1\\textdegree; Fig.~1c)")
     R("table1.srf_high_vivo", np.median(m10["peak"]), fx(1), "20.1", src, "& sRF\\textsubscript{high} & 20.1\\textdegree{} & 100")
+    R("main.mrf.srf_high_vivo_rounded", np.median(m10["peak"]), fx(0), "20", src, "in an independent dataset, was 20\\textdegree{} (0.9 times the MRF)")
+    R("methods.srf_vivo.mrf_median", np.median(m10["mrf"]), fx(1), "21.0", src, "The median MRF in this dataset was 21.0\\textdegree{}")
+    P("methods.srf_vivo.nopeak_si", PEAK_SI, "{:g}", "0.05", "config.PEAK_SI", "(SI $<$ 0.05; SI as defined in the next section)")
     R("legend.c.srf_high_vivo", np.median(m10["peak"]), fx(0), "20", src, "sRF\\textsubscript{high} 20\\textdegree{} both in vivo and on the model")
     R("legend.b.srf_over_mrf", np.median(m10["ratio"]), fx(1), "0.8", src, "sRF\\textsubscript{high} is 0.8 times the MRF (222 neurons, 5 mice")
     R("legend.b.n_srf", m10["n"], fint, "222", src, "(222 neurons, 5 mice of an independent dataset)")
@@ -442,6 +448,8 @@ def sizes(rows, mr, F):
       "Model, gratings\\textsuperscript{b} & -- & -- & sRF\\textsubscript{high} & 26.1\\textdegree{}")
     R("table1.footnote_b.n_all", len(rows), fint, "1,330", src, "\\textsuperscript{b}All 1,330 {\\em in silico} neurons")
     n_pk, n_np = len([r for r in rows if peak(r)]), len([r for r in rows if nopeak(r)])
+    R("main.groups.share_peak", 100 * n_pk / len(rows), fx(0), "65", SRC_TABLE + " (neurons with a peak / analysed neurons)",
+      "We focus on the 858 neurons with a peak (65\\%)")
     for key, n_, letter, sent in (
             ("main.groups.n_peak", n_pk, "858", "From here on, we report the 858 neurons with a peak"),
             ("main.groups.n_nopeak", n_np, "471", "The 471 neurons without a peak are described in the last section"),
@@ -1186,16 +1194,29 @@ def parameters():
     # longest chords on scan 26865-5-17 (our MEIs and surrounds on Fu et al.'s models)
     fc = release_table("mouse_fu_comparison")
     fc = fc[(fc.masks == "ours") & (fc.scan == "26865-5-17")].iloc[0]
-    fo = {f"size_{k}": {"chord": fc[f"size_{k}_chord_deg"]} for k in ("mei", "facilitatory", "suppressive")}
+    fo = {f"size_{k}": {"chord": fc[f"size_{k}_chord_deg"], "equal_area": fc[f"size_{k}_equal_area_deg"]} for k in ("mei", "facilitatory", "suppressive")}
     csrc = "release tables/mouse_fu_comparison.csv masks ours, scan 26865-5-17, size_*_chord_deg (results/mouse/fu_original_comparison.json ours/26865-5-17 size_*.chord; median chord; compare_fu_originals.py)"
     sent = "the longest chords here were 29.7\\textdegree{} (MEI), 54.7\\textdegree{} (facilitatory) and 49.4\\textdegree{} (suppressive)"
-    note = "letter values come from the superseded from-scratch twin; on Fu et al.'s models: these values (Fu et al.'s masks: 27.2 / 47.9 / 44.2)"
+    note = None
+    esrc = "release tables/mouse_fu_comparison.csv masks ours, scan 26865-5-17, size_*_equal_area_deg (median)"
+    esent = "the median equal-area diameters were 26.3\\textdegree{} (MEI), 47.5\\textdegree{} (facilitatory) and 43.6\\textdegree{} (suppressive)"
+    for k, name, letter in (("mei", "mei", "26.3"), ("fac", "facilitatory", "47.5"), ("sup", "suppressive", "43.6")):
+        R(f"methods.mei.equal_area_{k}", fo[f"size_{name}"]["equal_area"], fx(1), letter, esrc, esent)
+    R("methods.mei.chord_larger_pct", 100 * (fo["size_mei"]["chord"] / fo["size_mei"]["equal_area"] - 1), fx(0), "12",
+      esrc + " and size_mei_chord_deg (MEI: median chord / median equal-area diameter - 1)", "which is about 12\\%")
+    R("methods.mei.chord_n", int(fc["n"]), fint, "150", "release tables/mouse_fu_comparison.csv masks ours, scan 26865-5-17, n", "For 150 neurons of scan 26865-5-17")
     R("methods.mei.chord_mei", fo["size_mei"]["chord"], fx(1), "29.7", csrc, sent, note)
     R("methods.mei.chord_fac", fo["size_facilitatory"]["chord"], fx(1), "54.7", csrc, sent, note)
     R("methods.mei.chord_sup", fo["size_suppressive"]["chord"], fx(1), "49.4", csrc, sent, note)
     sent = "against means of 31.3\\textdegree{}, 51.4\\textdegree{} and 46.1\\textdegree{} across all neurons in Fu et al."
     for k, letter in (("mei", "31.3"), ("fac", "51.4"), ("sup", "46.1")):
         L(f"methods.mei.chord_fu_{k}", letter, "Fu et al. (2026), Fig. 2B", sent)
+    fsent = "Fu et al.\\ reported 23.4\\textdegree{} for the MRF and 31.3\\textdegree{} for the MEI (means; ratio 1.34)"
+    for k, letter in (("mrf", "23.4"), ("mei", "31.3"), ("ratio", "1.34")):
+        L(f"methods.mrf.fu_reported_{k}", letter, "Fu et al. (2026)", fsent)
+    P("methods.srf_models.window_energy_pct", None, None, "95", "analysis/2_field_sizes/preferred_grating.py (GRATING_WINDOW=mei: 95%-energy size of the MEI)",
+      "the region holding 95\\% of the MEI's contrast energy")
+    P("methods.patchy.n_filters", None, None, "150", "analysis/5_null_models/null_train.py (the simulated population)", "to each of 150 Model A filters")
     # size tuning on the models
     tsrc = "analysis/2_field_sizes/size_tuning.py, preferred_grating.py, rf_mapping.py"
     for k, letter, sent in (("dot_px", "4", "square dots (4 pixels, 7.75\\textdegree{})"),
@@ -1223,6 +1244,7 @@ def parameters():
     d25 = 2 * math.sqrt(2 * math.log(4))
     P("methods.lit.d25_sigma", d25, fx(2), "3.33", "computed: diameter at 25% of a Gaussian's peak = 2 sqrt(2 ln 4) sigma",
       "($d_{25} = 3.33\\,\\sigma$)")
+    P("methods.mrf.d25_definition_pct", 25, fint, "25", "MRF definition (d25)", "in which the response exceeds 25\\% of the peak")
     P("methods.lit.d25_pct", 25, fint, "25", "MRF definition (d25)", "the diameter of the region above 25\\% of the peak of an equivalent")
     st = _style()
     P("legend.violin_pct", st.VIOL_PCT, lambda v: f"{v[0]}nd and {v[1]}th", "2nd and 98th", "figures/style.py VIOL_PCT",
@@ -1377,6 +1399,10 @@ def macaque():
     sent = "and 1 without a finite summation field, leaving 228 neurons"
     R("methods.macaque.n_no_field", len(t) - len(excl) - F["n_neurons"], fint, "1", ss + " neurons minus excluded.json minus " + S1 + " n_neurons", sent)
     R("methods.macaque.n_final", F["n_neurons"], fint, "228", S1 + " n_neurons", sent)
+    P("methods.macaque.screen_contrast", None, None, "100", "analysis/2_field_sizes/preferred_grating.py", "The preferred grating was screened at 100\\% contrast in an MEI-sized disk")
+    P("methods.macaque.size_contrast", None, None, "100", "analysis/2_field_sizes/size_tuning.py", "presented at its best phase, at 100\\% contrast and at the MEI's contrast")
+    P("methods.macaque.spec_n_natural", None, None, "10", "analysis/6_macaque/reopt_specificity_macaque.py (draws per neuron)", "(10 per neuron from 120 macaque V1 stimuli)")
+    P("methods.macaque.spec_n_images", None, None, "120", "analysis/6_macaque/reopt_specificity_macaque.py (the macaque image set)", "(10 per neuron from 120 macaque V1 stimuli)")
     P("methods.macaque.hull_energy", None, fint, "85", "results/macaque/<set>/energy_sizes.json (facilitatory_hull85)", "the region holding 85\\% of its contrast energy")
     # -- median sizes
     c = F["c"]
@@ -1627,8 +1653,8 @@ def check_text(entries, *texts):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--main", help="main.tex of the letter (b50d2f6), to check the sentences")
-    ap.add_argument("--legend", nargs="+", help="figures/Figure1_legend.tex (and FigureS1_legend.tex) of the letter (b50d2f6)")
+    ap.add_argument("--main", help="main.tex of the submitted letter, to check the sentences")
+    ap.add_argument("--legend", nargs="+", help="figures/Figure1_legend.tex (and FigureS1_legend.tex) of the submitted letter")
     args = ap.parse_args(argv)
     ent = build()
     out = results("numbers.json")
