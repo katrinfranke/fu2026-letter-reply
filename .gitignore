@@ -1,0 +1,9 @@
+.venv/
+.venv-macaque/
+__pycache__/
+*.egg-info/
+.env
+.pytest_cache/
+.claude/
+work/
+inputs/

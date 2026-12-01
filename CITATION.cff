@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code or the data release, please cite the reply and Fu et al. (2026)."
+title: "fu2026-letter-reply: analysis code for the reply to Coen-Cagli et al. on Fu et al. (2026)"
+type: software
+authors:
+  - {family-names: Franke, given-names: Katrin}
+  - {family-names: Fu, given-names: Jiakun}
+  - {family-names: Willeke, given-names: "Konstantin F."}
+  - {family-names: Fahey, given-names: "Paul G."}
+  - {family-names: Pitkow, given-names: Xaq}
+  - {family-names: Antolík, given-names: Jan}
+  - {family-names: Haefner, given-names: "Ralf M."}
+  - {family-names: Ecker, given-names: "Alexander S."}
+  - {family-names: Sinz, given-names: "Fabian H."}
+  - {family-names: Tolias, given-names: "Andreas S."}
+repository-code: "https://github.com/katrinfranke/fu2026-letter-reply"
+license: MIT
+references:
+  - type: article
+    title: "Fu et al. (2026)"
+    journal: Neuron
+    volume: 114
+    start: 2473
+    end: 2486
+    year: 2026
+    authors:
+      - {family-names: Fu, given-names: Jiakun}

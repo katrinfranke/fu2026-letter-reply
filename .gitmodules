@@ -1,0 +1,6 @@
+[submodule "third_party/Fu_et_al_2026"]
+	path = third_party/Fu_et_al_2026
+	url = https://github.com/jiakunf/Fu_et_al_2026.git
+[submodule "third_party/center-surround"]
+	path = third_party/center-surround
+	url = https://github.com/lucabaroni/center-surround.git
